@@ -1,0 +1,4 @@
+out/
+*.html
+objects/wm_*.png
+__pycache__/
