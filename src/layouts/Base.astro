@@ -106,6 +106,11 @@ const { title, description, path, image, ogType, schema, noindex, bodyClass } =
         allow_ad_personalization_signals: false,
       });
     `} />
+
+    <!-- Metricool website tracking for the Sonora Method brand. Cookieless:
+         it records the page and country of each visit so Metricool can show
+         website traffic next to the social numbers. -->
+    <script is:inline>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"808216a7694633700b25d8cd204367ed"})});</script>
   </head>
 
   <body class={bodyClass}>
