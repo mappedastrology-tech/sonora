@@ -4,7 +4,7 @@ description: "Cyber Week showed buyers now make their shortlist inside AI tools.
 date: 2026-12-10
 author: "Taylor Corbett"
 image: "/images/blog/how-to-get-your-product-mentioned-in-ai-answers.png"
-imageAlt: "Sonora carousel cover reading AI shaped nearly $1 of every $4 spent online during Cyber Week, on a navy field"
+imageAlt: "A long store receipt lying in loose curls on a navy background"
 topic: "AI answers"
 pullQuote: "The AI is now the first sales conversation your buyer has with you, and you are not in the room for it."
 draft: false
@@ -16,7 +16,7 @@ Salesforce tracked the shopping of more than 1.5 billion people during Cyber Wee
 
 The rest of the Salesforce numbers point the same way. Shoppers who used AI spent 27% more. Brands with their own AI shopping assistant grew sales 69% faster than brands without one. Traffic to brand websites from AI search engines, personal agents and AI-powered social feeds grew 93% over the five days, and non-human visitors made up nearly one-third of all brand website visits.
 
-![Three carousel slides: one in five shoppers started Cyber Week shopping inside an AI tool, shoppers who used AI spent 27% more, and brands with their own AI shopping assistant grew sales 69% faster](/images/blog/ai-mentions/cyber-week-findings.jpg)
+![A small chrome shopping cart with a red handle](/images/blog/ai-mentions/shopping-cart.jpg)
 
 Two other findings in the same [Retail Dive roundup](https://www.retaildive.com/news/ai-influenced-spending-cyber-week-holiday-retail/876674/) say more about what changed when you read them side by side.
 
@@ -28,7 +28,7 @@ People who use AI arrive ready to buy, because the AI already did the comparing 
 
 The return rate tells you the other half. When the AI's description of a product is vague or wrong, people buy on that description and then find out it wasn't what they needed. The AI is now the first sales conversation your buyer has with you, and you are not in the room for it.
 
-![Carousel slides: visits to brand websites from AI tools grew 93% during Cyber Week, and shoppers now make their shortlist inside AI tools before they reach your site](/images/blog/ai-mentions/cyber-week-shortlist.jpg)
+![A brass magnifying glass with a wooden handle](/images/blog/ai-mentions/magnifying-glass.jpg)
 
 ## Does this apply to B2B software?
 
