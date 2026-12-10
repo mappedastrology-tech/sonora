@@ -14,7 +14,7 @@ These are the six B2B stories I think you need to know this week. Most of them a
 
 ## 1. People now find Canva by asking ChatGPT for a design
 
-<p><img src="/images/blog/b2b-news-december-9-2026/canva.jpg" alt="A sign-up sheet on a clipboard" width="900" height="560" loading="lazy"></p>
+<p><img src="/images/blog/b2b-news-december-9-2026/canva.jpg" alt="A designer working on a laptop surrounded by printed layouts and color swatches" width="1200" height="800" loading="lazy"></p>
 
 When someone asks ChatGPT, Claude or Gemini for an Instagram post or a presentation, the assistant can now hand back a real Canva design they can edit in the chat, and they can sign up for Canva right there. Canva says [nearly 500,000 people have signed up this way since October](https://www.canva.com/newsroom/news/canva-mcp-update/), and that 4 in 10 people who first used Canva this way were new to it or returning after a long absence.
 
@@ -24,7 +24,7 @@ Canva's co-founder put the idea simply: more and more work starts with an assist
 
 ## 2. Cursor, the AI coding app, is now called Grok Build
 
-<p><img src="/images/blog/b2b-news-december-9-2026/cursor.jpg" alt="A HELLO name tag with Cursor crossed out and Grok Build written in" width="900" height="560" loading="lazy"></p>
+<p><img src="/images/blog/b2b-news-december-9-2026/cursor.jpg" alt="A developer at a desk with two monitors of code and a mug of coffee" width="1200" height="800" loading="lazy"></p>
 
 [Cursor is now Grok Build](https://grok.com/news/cursor-is-now-grok-build). The coding app took the name of the company that owns it, so it now sits next to Grok, Grok Bot and Grok API. Retiring a name developers knew well is a big bet that the parent brand is worth more than the old name.
 
@@ -34,7 +34,7 @@ The announcement handles the scary part early. It tells customers that the app, 
 
 ## 3. Salesforce now works inside ChatGPT
 
-<p><img src="/images/blog/b2b-news-december-9-2026/salesforce.jpg" alt="A yellow rotary desk telephone" width="900" height="560" loading="lazy"></p>
+<p><img src="/images/blog/b2b-news-december-9-2026/salesforce.jpg" alt="Two salespeople looking at a dashboard chart on a laptop in a glass meeting room" width="1200" height="800" loading="lazy"></p>
 
 Salesforce and OpenAI launched [ChatGPTforce](https://www.salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement/) on December 2. Salesforce, the software sales teams use to track customers, now works inside ChatGPT, so sales, marketing and revenue teams can prepare for meetings, check deal risks and update records just by talking. Their usual Salesforce permissions and approvals still apply.
 
@@ -44,7 +44,7 @@ OpenAI's always-on agents, called dots, can also keep working after the conversa
 
 ## 4. HubSpot's new website agent qualifies visitors and books sales meetings
 
-<p><img src="/images/blog/b2b-news-december-9-2026/hubspot.jpg" alt="A brown paper price tag that says Not a fit? Free." width="900" height="560" loading="lazy"></p>
+<p><img src="/images/blog/b2b-news-december-9-2026/hubspot.jpg" alt="A person at a cafe table chatting with a website chat window on her laptop" width="1200" height="800" loading="lazy"></p>
 
 HubSpot opened the public beta of [Inbound Agent](https://knowledge.hubspot.com/ai/create-and-set-up-inbound-agent) on December 1. It is an AI that chats with people on your website, answers questions about your product and offers a meeting link to the visitors who fit the criteria you set. Visitors who aren't a fit still get answers, and they aren't offered a call.
 
@@ -54,7 +54,7 @@ The pricing is the interesting part. HubSpot charges credits only when the agent
 
 ## 5. Notion's new meeting notetaker saves your notes next to your team's projects
 
-<p><img src="/images/blog/b2b-news-december-9-2026/notion.jpg" alt="A spiral notepad that says Meeting notes, arrow, tasks" width="900" height="560" loading="lazy"></p>
+<p><img src="/images/blog/b2b-news-december-9-2026/notion.jpg" alt="A woman on a video call at her home office desk with a notebook and headphones" width="1200" height="800" loading="lazy"></p>
 
 Notion launched [Notion Notetaker](https://whatships.com/videos/notion-notetaker/), which records a meeting without a bot joining the call and writes a summary with action items. The notes stay in Notion, so the team can turn them into tasks, and Notion's AI agents can use them later.
 
@@ -64,7 +64,7 @@ Plenty of tools record meetings. Notion's version wins on where the notes end up
 
 ## 6. Zapier now lets your AI assistant build automations that keep running
 
-<p><img src="/images/blog/b2b-news-december-9-2026/zapier.jpg" alt="A fortune cookie with a fortune that reads Describe it. Your agent builds it." width="900" height="560" loading="lazy"></p>
+<p><img src="/images/blog/b2b-news-december-9-2026/zapier.jpg" alt="A business owner mapping out a workflow with sticky notes and arrows on a whiteboard wall" width="1200" height="800" loading="lazy"></p>
 
 Zapier opened the public beta of [agent-built Zaps](https://zapier.com/blog/agent-built-zaps) on December 1. You describe a task to Claude, ChatGPT or Cursor, the assistant builds an automation that runs on Zapier, and Zapier keeps it running after you close the chat. When an automation breaks, Zapier fixes it on its own and asks first before risky changes.
 
