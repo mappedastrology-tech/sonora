@@ -92,6 +92,6 @@ Also make sure your firewall or bot protection isn't blocking Googlebot, and wat
 
 The five lists Fortinet published to win AI citations earned about 0.02% of its Google traffic. Whatever caused the homepage to disappear, those lists put a small amount of upside next to a large amount of risk, on a site where the pages that sell were earning far more.
 
-Before you publish a list that ranks you first, estimate what it could earn. If it's a few hundred visits, write an honest comparison page instead, one that says where each rival is the better choice. If you already have self-ranking lists, rewrite them that way or take them down. And if you want to show up in AI answers, the evidence in Fortinet's own agency case study points the same way as the rest of the research: get described on other people's sites.
+Before you publish a list that ranks you first, estimate what it could earn. If it's a few hundred visits, write an honest comparison page instead, one that says where each rival is the better choice. If you already have self-ranking lists, rewrite them that way or take them down. And if you want to show up in AI answers, the evidence in LeadWalnut's own case study points the same way as the rest of the research: get described on other people's sites.
 
 If you'd like help sizing up your content plan, or working out what's actually driving your visibility in search and AI answers, that's the work we do at Sonora.
