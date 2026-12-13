@@ -1,7 +1,7 @@
 ---
 title: "B2B Blog Posts Get Clicked More in Google's AI Answers, Plus 5 More Marketing and AI Stories"
 description: "Six marketing and AI stories from this week, from new Search Console data on clicks from Google's AI answers to a study on what blocking OpenAI's training bot costs you in ChatGPT."
-date: 2026-12-11
+date: 2026-12-14
 author: "Taylor Corbett"
 image: "/images/blog/marketing-and-ai-news-december-11-2026/header.jpg"
 imageAlt: "A marketer reading the news on her laptop at a wooden desk with a cup of coffee and a notebook"
