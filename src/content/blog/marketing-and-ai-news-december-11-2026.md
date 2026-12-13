@@ -3,6 +3,8 @@ title: "B2B Blog Posts Get Clicked More in Google's AI Answers, Plus 5 More Mark
 description: "Six marketing and AI stories from this week, from new Search Console data on clicks from Google's AI answers to a study on what blocking OpenAI's training bot costs you in ChatGPT."
 date: 2026-12-11
 author: "Taylor Corbett"
+image: "/images/blog/marketing-and-ai-news-december-11-2026/header.jpg"
+imageAlt: "A marketer reading the news on her laptop at a wooden desk with a cup of coffee and a notebook"
 topic: "Search"
 pullQuote: "For a B2B team, the AI click rate that matters is the one on the pages that do the selling, not the site-wide average."
 draft: false
@@ -13,6 +15,8 @@ The biggest marketing news this week is that Google finally shows how many peopl
 ## 1. Do B2B blog posts really get clicked more in Google's AI answers?
 
 On December 1, Google [added clicks and click-through rate to Search Console's Generative AI report](https://www.siegemedia.com/research/google-ai-ctr). The report launched in June with impressions only, so until this month you could see how often your pages showed up in AI Overviews and AI Mode but not how often anyone clicked.
+
+<p><img src="/images/blog/marketing-and-ai-news-december-11-2026/analytics.jpg" alt="A marketer studying a web analytics dashboard on a large monitor" width="1200" height="800" loading="lazy"></p>
 
 Siege Media, a content marketing agency, pulled the new data the same day for 143 of its client and partner sites and [published the first benchmarks](https://www.siegemedia.com/research/google-ai-ctr) on December 3. At the median site, links in Google's AI answers got clicked about 17% less often than regular results, with a median AI click rate of 1.07% against 1.46% for everything else in web search. [PPC Land's write-up](https://ppc.land/links-in-googles-ai-answers-get-clicked-17-less-often-siege-media-finds/) covers the full method.
 
@@ -38,6 +42,8 @@ The branded filter is still fairly new. Google [introduced it in November 2025](
 
 AI Mode is Google's chat-style search, and an AI Overview is the AI summary at the top of regular results. Nectiv, an SEO agency, analyzed Similarweb's browsing data and [found that AI Mode use grew 478% over the past year](https://nectivdigital.com/blog/new-data-ai-mode-usage-up-478-ai-overviews-are-the-main-entry-point).
 
+<p><img src="/images/blog/marketing-and-ai-news-december-11-2026/aimode.jpg" alt="A woman on her couch asking a question on her phone" width="1200" height="800" loading="lazy"></p>
+
 The more useful finding is how people get there. In January, about 25% of AI Mode use started from the question box inside an AI Overview. By October, an estimated 56% did. People are also staying longer: the average session grew from 3.3 prompts to 8.1, and AI Mode reached 6.8% of Google searches in the dataset, according to [PPC Land's summary of the research](https://ppc.land/google-ai-mode-use-climbs-478-as-ai-overviews-funnel-users-in-nectiv-finds/).
 
 **Why it matters:** AI Mode is growing mostly because Google sends people into it from a summary they were already reading. A follow-up question in AI Mode is a conversation your buyer is having with Google about your category, and your pages are what Google can cite in it.
@@ -46,6 +52,8 @@ The more useful finding is how people get there. In January, about 25% of AI Mod
 
 WPP Media, the media-buying company owned by the advertising group WPP, published its year-end ad forecast on December 7. It expects ads inside AI answers, which it calls generative search ads, to [grow from $9.8 billion this year to $22.9 billion in 2027](https://selfemployed.com/news/wpp-media-ad-forecast-ai-search-ads-small-businesses-2026/), and to pass $120 billion by 2030. In the U.S. alone, it expects these ads to grow from $3 billion this year to $10.1 billion in 2027.
 
+<p><img src="/images/blog/marketing-and-ai-news-december-11-2026/ads.jpg" alt="Three colleagues discussing an advertising budget over printed charts in a meeting room" width="1200" height="800" loading="lazy"></p>
+
 For scale, WPP Media expects [$279.5 billion to be spent this year on search as a whole](https://www.thekeyword.co/news/wpp-media-global-ad-forecast), which it now groups with generative search in a category it calls "Intelligence." That puts ads inside AI answers at about 3.5% of the category this year. WPP Media also [raised its forecast for global ad growth in 2026 to 11%](https://www.gurufocus.com/news/9241663/wpp-raises-2026-global-ad-growth-forecast-to-11-on-ai-search-boom), up from 8.9% in June.
 
 **Why it matters:** ads in AI answers are still a small slice of search, but they are growing faster than anything else in it. If you buy search ads, the question for next year's budget is whether your buyers' AI conversations are a place you want to pay to appear, and what you'll measure to decide.
@@ -53,6 +61,8 @@ For scale, WPP Media expects [$279.5 billion to be spent this year on search as 
 ## 5. What is LinkedIn changing in its post composer?
 
 Hari Srinivasan, LinkedIn's Chief Product Officer, [said in a LinkedIn post](https://www.linkedin.com/posts/hsrinivasan1_over-the-next-couple-of-weeks-there-are-share-7534420050691239936-ThtF/) that several changes to posting are coming over the next couple of weeks. According to [Social Media Today](https://www.socialmediatoday.com/news/linkedin-teases-new-posting-features/876516/), they include:
+
+<p><img src="/images/blog/marketing-and-ai-news-december-11-2026/linkedin.jpg" alt="A businesswoman writing a social media post on her laptop at a cafe table" width="1200" height="800" loading="lazy"></p>
 
 - Text formatting in posts, including bold. Some members already have bold text.
 - A new post preview, so you can see how a post will look in the feed before you publish it.
@@ -65,6 +75,8 @@ Srinivasan said the changes are based on members' suggestions and that more are 
 ## 6. Does blocking OpenAI's training bot cost you ChatGPT citations?
 
 GPTBot is the crawler OpenAI uses to collect training data, and sites can block it in their robots.txt file while still letting in the bots ChatGPT uses for search. Kevin Indig, a growth advisor who writes the Growth Memo newsletter, worked with AirOps on [a large study of what that choice costs](https://www.growth-memo.com/p/the-impact-of-blocking-ai-training). Sites that blocked GPTBot but let in ChatGPT's search bots got 3.9 citations per 10,000 ChatGPT answers, against 5.6 for similar sites that allowed every OpenAI bot. That is about 30% fewer citations.
+
+<p><img src="/images/blog/marketing-and-ai-news-december-11-2026/gptbot.jpg" alt="A web developer checking website settings and code on two monitors at dusk" width="1200" height="800" loading="lazy"></p>
 
 Two more findings stood out to me. Only 2.2% of B2B software companies block ChatGPT's training bots, far fewer than publishers. And about 36% of the sites that block it used Cloudflare's managed robots.txt, which blocked AI training bots by default, so many of those blocks may never have been a deliberate choice. Indig is careful to say that some of the gap may come from which kinds of sites choose to block, not from the block itself.
 
