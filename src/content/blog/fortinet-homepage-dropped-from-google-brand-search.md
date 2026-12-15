@@ -1,7 +1,7 @@
 ---
 title: "Why Did Fortinet's Homepage Drop Out of Google for Its Own Name?"
 description: "Fortinet's homepage went missing from Google searches for \"fortinet\" for about eleven days. Here's what happened, what the SEO experts suspect, what Google has said, and what B2B marketers should check on their own sites."
-date: 2026-12-18
+date: 2026-12-15
 author: "Taylor Corbett"
 image: "/images/blog/fortinet-homepage-dropped-from-google-brand-search/header.jpg"
 imageAlt: "A laptop showing a page of search results on a white desk, with a coffee and a phone beside it"
