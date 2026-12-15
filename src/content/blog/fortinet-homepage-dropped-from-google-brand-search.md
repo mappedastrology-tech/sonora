@@ -3,6 +3,8 @@ title: "Why Did Fortinet's Homepage Drop Out of Google for Its Own Name?"
 description: "Fortinet's homepage went missing from Google searches for \"fortinet\" for about eleven days. Here's what happened, what the SEO experts suspect, what Google has said, and what B2B marketers should check on their own sites."
 date: 2026-12-18
 author: "Taylor Corbett"
+image: "/images/blog/fortinet-homepage-dropped-from-google-brand-search/header.jpg"
+imageAlt: "A laptop showing a page of search results on a white desk, with a coffee and a phone beside it"
 topic: "Search"
 pullQuote: "Five self-ranking lists earned about 408 visits a month on a site that earned about 2.24 million."
 draft: false
@@ -28,6 +30,8 @@ Lily Ray of Amsive [posted about the drop on X](https://x.com/lilyraynyc/status/
 
 Gargan's [Ahrefs estimates](https://www.simplitas.com/blog/fortinet-loses-brand-ranking) show fortinet.com falling from about 2.24 million estimated monthly visits on November 28 to about 1.16 million on December 7. That's a 48% drop in nine days. He calculated that buying the lost traffic through search ads would cost about $930,000 a month. The homepage alone went from roughly 64,000 estimated visits a month to under 10,000.
 
+<p><img src="/images/blog/fortinet-homepage-dropped-from-google-brand-search/traffic.jpg" alt="An analytics dashboard on a desktop monitor with a traffic line that climbs and then drops sharply" width="1200" height="800" loading="lazy"></p>
+
 Ray's numbers, also from Ahrefs and [summarized by Search Engine Roundtable](https://www.seroundtable.com/billion-dollar-google-penalty-42701.html), were similar. She estimated organic traffic was down about 53% in roughly a week. She also found that the glossary section had been bringing in close to half of the site's organic traffic, and that it was down about 60%. She also saw citations of the site in Google's AI Mode fall about 21%, while ChatGPT citations hadn't moved yet.
 
 These are tool estimates, not Fortinet's own analytics. As [PPC Land points out](https://ppc.land/fortinet-loses-an-estimated-48-of-its-google-traffic-in-nine-days/), people searching "fortinet" still landed on a Fortinet page, so the real loss of visitors was probably smaller.
@@ -35,6 +39,8 @@ These are tool estimates, not Fortinet's own analytics. As [PPC Land points out]
 ## What were the "best of" lists?
 
 Gargan found five "best of" lists on fortinet.com that put Fortinet in first place. They covered cloud security, operational technology (OT) security, AI security, SASE and SIEM, the software that collects and analyzes security logs. The cloud security list ended by telling readers that Fortinet "clearly ticks all the boxes."
+
+<p><img src="/images/blog/fortinet-homepage-dropped-from-google-brand-search/lists.jpg" alt="An open notebook with a handwritten ranked list, the first entry circled in red pen" width="1200" height="800" loading="lazy"></p>
 
 [PPC Land](https://ppc.land/fortinet-loses-an-estimated-48-of-its-google-traffic-in-nine-days/) pointed out that the SASE list itself reported that Gartner had placed Fortinet as a Challenger and two rivals as Leaders in its 2026 Magic Quadrant, and still ranked Fortinet first.
 
@@ -45,6 +51,8 @@ Here's the number I keep coming back to. According to Gargan's Ahrefs data, the 
 ## What was wrong with the glossary pages?
 
 Fortinet has a large cybersecurity glossary, with a page for each term, like "What is a firewall?" JP Caparas at Sulat [counted 570 glossary pages](https://news.sulat.com/2026/12/08/fortinet-google-search/) in Fortinet's English sitemap. Ray said the same pages were repeated across 10 country sections of the site, and that many of the international versions "may be machine translated," which the site says in its own footer.
+
+<p><img src="/images/blog/fortinet-homepage-dropped-from-google-brand-search/glossary.jpg" alt="A stack of identical booklets next to a row of matching binders on an office shelf" width="1200" height="800" loading="lazy"></p>
 
 An [audit by tin.computer](https://tin.computer/blog/fortinet-google-penalty-scaled-geo-audit) of all 14 of Fortinet's sitemaps counted 6,494 glossary URLs across English and the ten country sections. The same audit found pages in the German, Japanese and French sections whose body text was still in English, wrapped in translated menus.
 
@@ -69,6 +77,8 @@ For ranked lists themselves, Google's guide to [writing high-quality reviews](ht
 ## How do you check what a "best X" list could earn before you publish it?
 
 This takes about twenty minutes with any keyword tool. Say you sell project management software and want to publish "Best project management tools for agencies."
+
+<p><img src="/images/blog/fortinet-homepage-dropped-from-google-brand-search/estimate.jpg" alt="A printed spreadsheet with highlighted rows beside a calculator, a highlighter and a cup of coffee" width="1200" height="800" loading="lazy"></p>
 
 1. **Look up the search volume.** Suppose your keyword tool shows the phrase and its close variants at about 1,500 searches a month in your main market.
 2. **Estimate your share.** A new page from a vendor rarely takes the top spot for a "best" query, because those results are usually held by review sites and publishers. If you land in the lower half of page one and assume one searcher in twenty clicks, that's about 75 visits a month.
