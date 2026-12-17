@@ -8,6 +8,8 @@ imageAlt: "A long store receipt lying in loose curls on a navy background"
 topic: "AI answers"
 pullQuote: "The AI is now the first sales conversation your buyer has with you, and you are not in the room for it."
 draft: false
+type: "guide"
+updated: 2026-12-17
 ---
 
 ## What did Cyber Week show about AI and buying?

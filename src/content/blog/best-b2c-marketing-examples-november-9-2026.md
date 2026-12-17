@@ -8,6 +8,7 @@ imageAlt: "The cover of Sonora's weekly B2C marketing roundup, with the claymati
 topic: "Positioning"
 pullQuote: "The strongest consumer marketing this week started with a habit people already had."
 draft: false
+updated: 2026-12-17
 ---
 
 The best B2C marketing this week started with something people were already doing: quoting a comment, looking for their name in print, dodging Thanksgiving chores, reusing a tub. These seven campaigns ran or broke through in early November, and each one holds an idea another brand can use.

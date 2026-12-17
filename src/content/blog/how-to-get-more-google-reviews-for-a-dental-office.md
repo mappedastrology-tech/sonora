@@ -17,6 +17,9 @@ stats:
     label: "of people say a business asked them for a review in the past year"
 statsSource: "BrightLocal, 2026"
 draft: false
+seoTitle: "How Dentists Can Get More Google Reviews"
+seoDescription: "Almost half of small businesses have fewer than 20 Google reviews, and almost half of people won't use one that does. Here are six steps for dentists."
+updated: 2026-12-17
 ---
 
 If I ran marketing for a dental office, the first thing I'd fix is the reviews. BrightLocal's [Small Business Marketing Report 2026](https://www.brightlocal.com/research/smb-report-enough-reviews/) found that 47% of small businesses have fewer than 20 Google reviews, and its [Local Consumer Review Survey 2026](https://www.brightlocal.com/research/local-consumer-review-survey/) found that 47% of people won't use a business with fewer than 20. The same survey found that 74% of people look for reviews from the last three months. A new patient searching "dentist near me" wants to see a lot of reviews and a lot of recent ones, and many offices have neither.

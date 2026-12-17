@@ -8,6 +8,8 @@ imageAlt: "A phone showing a ChatGPT chat that made a holiday hours design in Ca
 topic: "Positioning"
 pullQuote: "Every one of these companies moved its product to where the buyer is already working."
 draft: false
+seoTitle: "B2B News: Canva, Salesforce and Notion, December 9, 2026"
+updated: 2026-12-17
 ---
 
 These are the six B2B stories I think you need to know this week. Most of them are about the same shift: software companies putting their product inside the tools people already have open, like ChatGPT, Claude and their CRM, instead of waiting for people to come to them.

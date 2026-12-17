@@ -8,6 +8,9 @@ author: "Taylor Corbett"
 topic: "Positioning"
 pullQuote: "In two of this week's five stories, buyers' own words did the selling."
 draft: false
+seoTitle: "Best B2C Marketing This Week: December 15, 2026"
+seoDescription: "This week's five best consumer marketing stories, from a London souvenir beanie TikTok made a best-seller to Dove's unedited Reddit reviews."
+updated: 2026-12-17
 ---
 
 In two of this week's five best consumer marketing stories, the customers did the selling. A London souvenir shop's £9.99 Union Jack beanie became its best-seller after more than 20 years on the shelf because tourists saw it on TikTok, and Dove's best-known campaign of the year was built from 50 Reddit reviews it published without changing a word. The other three, from a Florida brewery, the car repair chain Midas and Twix UK, are good lessons in borrowing attention you didn't have to build yourself.

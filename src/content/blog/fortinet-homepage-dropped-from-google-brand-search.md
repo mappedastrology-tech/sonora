@@ -29,6 +29,9 @@ timeline:
   - date: "Dec 8"
     text: "The homepage is back"
 draft: false
+seoTitle: "Why Fortinet's Homepage Dropped Out of Google"
+seoDescription: "Fortinet's homepage went missing from Google searches for its own name for about eleven days. Here's what happened and what B2B marketers should check."
+updated: 2026-12-17
 ---
 
 Fortinet, a cybersecurity company worth about $130 billion, lost its homepage from Google searches for its own name from late November into early December 2026, and its estimated Google traffic fell by about half. SEO experts suspect a Google penalty tied to "best of" lists that ranked Fortinet first and to thousands of copied glossary pages. Google hasn't confirmed that, Fortinet hasn't commented, and one of Google's search team posted about a technical crawling problem that could explain the same pattern. The homepage is back, but the case is a useful warning for any B2B team publishing content mainly to win search or AI citations.

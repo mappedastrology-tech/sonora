@@ -153,6 +153,8 @@ export function blogPostingSchema(post: {
   author: string;
   image: string;
   imageAlt?: string;
+  section?: string;
+  wordCount?: number;
 }) {
   return {
     '@type': 'BlogPosting',
@@ -176,6 +178,9 @@ export function blogPostingSchema(post: {
       '@type': 'WebPage',
       '@id': abs(post.path),
     },
+    ...(post.section ? { articleSection: post.section } : {}),
+    ...(post.wordCount ? { wordCount: post.wordCount } : {}),
+    isPartOf: { '@id': `${abs('/blog')}#blog` },
     inLanguage: 'en-US',
   };
 }

@@ -8,6 +8,9 @@ imageAlt: "Keyboard Cat, Table Cat and Huh Cat in Meow Mix's Behind the Memeow c
 topic: "Positioning"
 pullQuote: "Each of these ideas worked because people wanted to repeat it."
 draft: false
+seoTitle: "10 Consumer Marketing Ideas to Steal: November 17, 2026"
+seoDescription: "Ten B2C marketing examples from this week, from a Seoul scarf seller who told shoppers not to buy to Meow Mix writing itself into cat memes."
+updated: 2026-12-17
 ---
 
 These are the ten consumer marketing ideas I'd steal this week. Each one ends with the move you can take into your own next campaign.
