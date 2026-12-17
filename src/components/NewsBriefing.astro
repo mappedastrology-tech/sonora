@@ -32,7 +32,9 @@ const ext = { target: '_blank', rel: 'noopener' };
         <p class="ph">What's moving</p>
         <ol>
           {topics.map((t, i) => (
-            <li class={`t t${i % 5}`}>
+            <li class="t">
+              {t.image && <img class="ti" src={t.image} alt={t.imageAlt ?? ''} width="160" height="107" loading="lazy" decoding="async" />}
+              <div class="tb">
               <div class="tt">
                 <h3>{t.name}</h3>
                 <span class="cnt">{t.items.length} stories</span>
@@ -43,6 +45,7 @@ const ext = { target: '_blank', rel: 'noopener' };
                   <>{j > 0 && <span aria-hidden="true"> · </span>}<a href={s!.url} {...ext} title={s!.title}>{s!.outlet} ↗</a></>
                 ))}
               </p>
+              </div>
             </li>
           ))}
         </ol>
@@ -72,27 +75,19 @@ const ext = { target: '_blank', rel: 'noopener' };
 )}
 
 <style>
-  .brief { background: var(--paper); padding: 34px 0 40px; border-bottom: 1px solid var(--rule); }
+  .brief { background: var(--paper); padding: 34px 0 40px; }
   .bhead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
   .bhead h2 { font-family: var(--font-heading); font-size: 1.7rem; color: var(--ink); margin: 0; }
   .bhead p { color: var(--muted); font-size: 14px; margin: 0; }
-  .bgrid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .bgrid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: start; }
   .side { display: grid; gap: 20px; }
-  .panel { border-radius: 4px; padding: 22px 24px; }
-  .ph { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; margin: 0 0 10px; }
+  .panel { background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 22px 24px; }
+  .ph { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--ink); margin: 0 0 12px; padding-bottom: 10px; border-bottom: 2px solid var(--accent); display: inline-block; }
   ol { list-style: none; margin: 0; padding: 0; }
 
-  .moving { background: var(--paper-raised); border: 1px solid var(--rule); }
-  .moving .ph { color: var(--ink); }
-  .t { padding: 14px 0 14px 18px; border-top: 1px solid var(--rule); position: relative; }
+  .t { display: grid; grid-template-columns: 160px 1fr; gap: 18px; padding: 16px 0; border-top: 1px solid var(--rule); }
   .t:first-child { border-top: 0; padding-top: 4px; }
-  .t::before { content: ''; position: absolute; left: 0; top: 18px; width: 8px; height: 12px; border-radius: 5px 5px 1px 1px; }
-  .t:first-child::before { top: 8px; }
-  .t0::before { background: var(--accent); }
-  .t1::before { background: var(--ink); }
-  .t2::before { background: var(--rose); }
-  .t3::before { border: 2px solid var(--ink); box-sizing: border-box; }
-  .t4::before { border: 2px solid var(--accent); box-sizing: border-box; }
+  .ti { width: 160px; height: 107px; object-fit: cover; border-radius: 3px; display: block; }
   .tt { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   .tt h3 { font-family: var(--font-heading); font-size: 1.12rem; color: var(--ink); margin: 0; }
   .cnt { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
@@ -100,23 +95,21 @@ const ext = { target: '_blank', rel: 'noopener' };
   .src { font-size: 12.5px; color: var(--muted); margin: 0; }
   .src a { color: var(--ink); font-weight: 600; border-bottom: 1px solid var(--rule); }
 
-  .todo { background: var(--accent); }
-  .todo .ph { color: var(--ink); }
-  .todo li { display: grid; grid-template-columns: 26px 1fr; gap: 6px; padding: 9px 0; border-top: 1px solid rgba(12, 10, 62, 0.16); }
+  .todo li { display: grid; grid-template-columns: 26px 1fr; gap: 6px; padding: 10px 0; border-top: 1px solid var(--rule); }
   .todo li:first-child { border-top: 0; padding-top: 2px; }
-  .todo .n { font-family: var(--font-heading); font-weight: 600; font-size: 1.2rem; color: var(--ink); line-height: 1.3; }
-  .todo p { margin: 0; color: var(--ink); font-size: 14.5px; line-height: 1.45; }
+  .todo .n { font-family: var(--font-heading); font-weight: 600; font-size: 1.15rem; color: var(--ink); line-height: 1.3; }
+  .todo p { margin: 0; color: var(--body); font-size: 14.5px; line-height: 1.45; }
+  .todo b { color: var(--ink); }
 
-  .track { background: var(--ink); }
-  .track .ph { color: var(--accent); }
   .track dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 18px; margin: 0; }
-  .track dd { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 1.9rem; line-height: 1.1; color: var(--paper); }
-  .track dd a { color: var(--accent); }
-  .track dt { font-size: 13px; color: var(--muted-on-ink); }
-  .track dt a { color: var(--accent); }
+  .track dd { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 1.7rem; line-height: 1.1; color: var(--ink); }
+  .track dd a, .track dt a { color: var(--ink); }
+  .track dt { font-size: 13px; color: var(--muted); }
 
   @media (max-width: 900px) {
     .bgrid { grid-template-columns: 1fr; }
     .bhead { flex-direction: column; gap: 2px; }
+    .t { grid-template-columns: 1fr; gap: 10px; }
+    .ti { width: 100%; height: auto; aspect-ratio: 3 / 2; }
   }
 </style>

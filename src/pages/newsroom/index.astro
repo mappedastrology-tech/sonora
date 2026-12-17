@@ -16,7 +16,7 @@ const lead = ALL_STORIES.find((s) => s.summary) ?? ALL_STORIES[0];
 const top = ALL_STORIES.filter((s) => s !== lead).slice(0, 5);
 const thisWeek = weekOf(UPDATED);
 const weekCount = ALL_STORIES.filter((s) => weekOf(s.date) === thisWeek).length;
-const panels = ['p-paper', 'p-raised', 'p-ink', 'p-raised'];
+const panels = ['p-paper', 'p-raised', 'p-paper', 'p-raised'];
 const byCategory = CATEGORIES.map((c) => ({
   ...c,
   all: storiesIn(c.slug).length,

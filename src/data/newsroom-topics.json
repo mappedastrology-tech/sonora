@@ -6,31 +6,63 @@
       "name": "ChatGPT ads",
       "takeaway": "ChatGPT ad clicks are cheap, but most of those visitors leave after one page, and about half of advertisers are gone a month later.",
       "action": "Test ChatGPT ads on a small budget, tag every link, and judge them on what visitors do after the click.",
-      "stories": ["usermaven-chatgpt-ad-visits", "demandgap-chatgpt-ads-b2b-tests", "similarweb-chatgpt-advertisers-leave", "writesonic-chatgpt-ads-share"]
+      "stories": [
+        "usermaven-chatgpt-ad-visits",
+        "demandgap-chatgpt-ads-b2b-tests",
+        "similarweb-chatgpt-advertisers-leave",
+        "writesonic-chatgpt-ads-share"
+      ],
+      "image": "/images/newsroom/topic-chatgpt-ads.jpg",
+      "imageAlt": "A marketer at a laptop looking over an ad dashboard"
     },
     {
       "name": "What Google's AI cites",
       "takeaway": "Google's AI answers now cite more sources, and they lean on companies' own product pages and on YouTube videos with small view counts.",
       "action": "Make your product page answer the buyer's question directly, and post short explainer videos to YouTube even if your channel is small.",
-      "stories": ["citecurrent-ai-mode-sources-double", "ai-overviews-vendor-pages-over-lists", "profound-youtube-low-view-citations", "prefer-ai-overviews-top-10"]
+      "stories": [
+        "citecurrent-ai-mode-sources-double",
+        "ai-overviews-vendor-pages-over-lists",
+        "profound-youtube-low-view-citations",
+        "prefer-ai-overviews-top-10"
+      ],
+      "image": "/images/newsroom/topic-google-ai-cites.jpg",
+      "imageAlt": "A person at a cafe reading search results on a phone"
     },
     {
       "name": "AI visits missing from analytics",
       "takeaway": "Google Analytics missed the source of about 1 in 5 test visits, and almost none of the shopping visits from Claude or Gemini carried an AI tag.",
       "action": "Open Google Analytics' new Generative AI report, and don't assume a rise in direct traffic is all word of mouth.",
-      "stories": ["sparktoro-ga4-dark-traffic", "phia-untagged-ai-shopping", "ga4-generative-ai-report"]
+      "stories": [
+        "sparktoro-ga4-dark-traffic",
+        "phia-untagged-ai-shopping",
+        "ga4-generative-ai-report"
+      ],
+      "image": "/images/newsroom/topic-ai-analytics.jpg",
+      "imageAlt": "A marketing team reviewing charts on a wall screen"
     },
     {
       "name": "Holiday ads",
       "takeaway": "Intermarché's returning Christmas wolf scored higher than last year's hit, and Lego's ad made the most UK viewers want to buy.",
       "action": "If a holiday character worked for you last year, bring it back, because Intermarché's sequel beat the original.",
-      "stories": ["intermarche-wolf-sequel", "lego-christmas-ipsos", "uber-courier-mariah-carey", "abercrombie-off-campus-couple"]
+      "stories": [
+        "intermarche-wolf-sequel",
+        "lego-christmas-ipsos",
+        "uber-courier-mariah-carey",
+        "abercrombie-off-campus-couple"
+      ],
+      "image": "/images/newsroom/topic-holiday-ads.jpg",
+      "imageAlt": "A family on a couch on a winter evening by a Christmas tree"
     },
     {
       "name": "Google's December update",
       "takeaway": "Google says its December core update started on December 2 and may take up to three weeks to finish.",
       "action": "Wait until the update finishes before you change pages because of a ranking drop.",
-      "stories": ["google-core-update-started-dec-2", "google-core-update-not-started"]
+      "stories": [
+        "google-core-update-started-dec-2",
+        "google-core-update-not-started"
+      ],
+      "image": "/images/newsroom/topic-google-update.jpg",
+      "imageAlt": "Hands typing on a laptop with a traffic chart and a mug of coffee"
     }
   ]
 }
