@@ -1,0 +1,38 @@
+---
+/**
+ * The newsroom's category bar. It stays pinned to the top of the window while
+ * the page scrolls, so any section is one tap away.
+ */
+import { CATEGORIES, storiesIn, ALL_STORIES } from '../lib/newsroom';
+interface Props { current: string }
+const { current } = Astro.props;
+const viral = ALL_STORIES.filter((s) => s.viral).length;
+---
+<nav class="secnav" aria-label="Newsroom sections">
+  <div class="container">
+    <ul>
+      <li><a href="/newsroom" aria-current={current === 'front' ? 'page' : undefined}>Front page</a></li>
+      {CATEGORIES.map((c) => (
+        <li>
+          <a href={`/newsroom/${c.slug}`} aria-current={current === c.slug ? 'page' : undefined}>
+            {c.name} <span>{storiesIn(c.slug).length}</span>
+          </a>
+        </li>
+      ))}
+      {viral > 0 && (
+        <li><a href="/newsroom/viral" aria-current={current === 'viral' ? 'page' : undefined}>Going viral <span>{viral}</span></a></li>
+      )}
+    </ul>
+  </div>
+</nav>
+<style>
+  .secnav { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 2px solid var(--ink); }
+  ul { list-style: none; margin: 0; padding: 14px 0; display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; }
+  a { font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; padding-bottom: 4px; border-bottom: 3px solid transparent; }
+  a:hover { border-bottom-color: var(--rule); }
+  a[aria-current='page'] { border-bottom-color: var(--accent); }
+  span { color: var(--muted); font-weight: 400; font-size: 13px; }
+  @media (max-width: 900px) {
+    ul { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; gap: 20px; white-space: nowrap; scrollbar-width: none; }
+  }
+</style>
