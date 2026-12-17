@@ -1,0 +1,327 @@
+---
+/**
+ * Blog post page for the social lanes: AI news roundup, B2C roundup, B2B
+ * roundup, Grow your business and Viral or Signal. Each has its own hero and
+ * its own way of laying out the stories; the body underneath is the same
+ * markdown, split into sections by sectionize() in src/lib/post-type.mjs.
+ *
+ * Evergreen articles don't come here. They keep layouts/Post.astro.
+ */
+import Base from './Base.astro';
+import AuthorBlock from '../components/AuthorBlock.astro';
+import CTABlock from '../components/CTABlock.astro';
+import PostCard from '../components/PostCard.astro';
+import { formatDate } from '../lib/format';
+import type { Post } from '../lib/posts';
+import { postPath } from '../lib/posts';
+import { TYPE_LABEL, splitNumber, firstSentence, sectionize } from '../lib/post-type.mjs';
+import '../styles/post-types.css';
+
+interface Heading { depth: number; slug: string; text: string }
+interface Section { heading: string; story: boolean; n?: number; total: number; why: string | null; days: boolean }
+
+interface Props {
+  post: Post;
+  type: 'ai-news' | 'b2c' | 'b2b' | 'grow' | 'viral';
+  headings: Heading[];
+  sections: Section[];
+  readingMinutes: number;
+  related: Post[];
+  path: string;
+  ogImage: string;
+  schema: object[];
+}
+
+const { post, type, headings, sections, readingMinutes, related, path, ogImage, schema } =
+  Astro.props;
+const d = post.data;
+const date = formatDate(d.date);
+
+/* The line under the headline: the post's own dek, or its description cut
+   back to the first clause ("Six stories from this week, from X to Y." ->
+   "Six stories from this week."). */
+const shortDek = (desc: string) => {
+  const cut = desc.search(/,\s(from|including)\s/);
+  if (cut > 30) return desc.slice(0, cut) + '.';
+  return (/^(.+?[.!?])(\s|$)/.exec(desc) || [null, desc])[1] as string;
+};
+const dek = d.dek ?? shortDek(d.description);
+
+/* Headings and sections come from the same markdown in the same order. */
+const items = headings.map((h, i) => {
+  const s = sections[i];
+  const [, text] = splitNumber(h.text);
+  return { slug: h.slug, text, story: s?.story ?? false, n: s?.n, why: s?.why };
+});
+const stories = items.filter((x) => x.story);
+
+/* Grow: "Marketing for Dentists: How to..." -> lead "Marketing for Dentists:" */
+const colon = d.title.indexOf(':');
+const titleLead = type === 'grow' && colon > 0 ? d.title.slice(0, colon + 1) : null;
+const titleRest = titleLead ? d.title.slice(colon + 1).trim() : d.title;
+
+const label = TYPE_LABEL[type];
+
+const bodyHtml = sectionize(await Astro.slots.render('default'), type, sections);
+---
+
+<Base
+  title={`${d.title} — Sonora`}
+  description={d.description}
+  path={path}
+  image={ogImage}
+  ogType="article"
+  schema={schema}
+>
+  <article class={`tp tp-${type}`}>
+    {/* ---------------- AI news roundup ---------------- */}
+    {
+      type === 'ai-news' && (
+        <header class="tp-hero">
+          <div class="container tp-hero-in">
+            <div class="tp-hero-text">
+              <p class="tp-eyebrow"><span class="tp-dot" />{label} &middot; {date}</p>
+              <h1>{d.title}</h1>
+              <p class="tp-dek">{dek}</p>
+              <p class="tp-by">
+                <img src="/images/taylor-corbett.webp" alt="" width="32" height="32" />
+                <span>By {d.author} &middot; {date} &middot; {readingMinutes} min read</span>
+              </p>
+            </div>
+            {d.image && <img class="tp-hero-img" src={d.image} alt={d.imageAlt ?? ''} width="1200" height="800" />}
+          </div>
+        </header>
+      )
+    }
+
+    {/* ---------------- B2C roundup ---------------- */}
+    {
+      type === 'b2c' && (
+        <header class="tp-hero">
+          <div class="container tp-hero-in">
+            <div class="tp-hero-text">
+              <p class="tp-eyebrow">{label} &middot; {date}</p>
+              <h1>{d.title}</h1>
+              <p class="tp-dek">{dek}</p>
+              <p class="tp-by">
+                <img src="/images/taylor-corbett.webp" alt="" width="32" height="32" />
+                <span>By {d.author} &middot; {readingMinutes} min read</span>
+              </p>
+            </div>
+            {d.image && (
+              <div class="tp-frame">
+                <img src={d.image} alt={d.imageAlt ?? ''} width="1200" height="800" />
+              </div>
+            )}
+          </div>
+        </header>
+      )
+    }
+
+    {/* ---------------- B2B roundup ---------------- */}
+    {
+      type === 'b2b' && (
+        <header class="tp-hero">
+          <div class="container">
+            <p class="tp-eyebrow tp-ruled"><span />{label}<span /></p>
+            <h1>{d.title}</h1>
+            <p class="tp-dek">{dek}</p>
+            <p class="tp-by"><span>By {d.author} &middot; {date} &middot; {readingMinutes} min read</span></p>
+            {d.image && <img class="tp-hero-img" src={d.image} alt={d.imageAlt ?? ''} width="1200" height="800" />}
+            {stories.length > 1 && (
+              <div class="tp-table-wrap">
+                <table class="tp-table">
+                  <caption>The {stories.length} stories at a glance</caption>
+                  <thead>
+                    <tr><th scope="col">#</th><th scope="col">The story</th><th scope="col">Why it matters</th></tr>
+                  </thead>
+                  <tbody>
+                    {stories.map((s) => (
+                      <tr>
+                        <td class="tp-tn">{String(s.n).padStart(2, '0')}</td>
+                        <td><a href={`#${s.slug}`}>{s.text}</a></td>
+                        <td>{s.why ? firstSentence(s.why) : ''}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </header>
+      )
+    }
+
+    {/* ---------------- Grow your business ---------------- */}
+    {
+      type === 'grow' && (
+        <header class="tp-hero">
+          <div class="container tp-hero-in">
+            <div class="tp-hero-text">
+              <p class="tp-eyebrow">{label}</p>
+              <h1>
+                {titleLead && <span class="tp-lead">{titleLead}</span>}
+                {titleRest}
+              </h1>
+              <p class="tp-by">
+                <img src="/images/taylor-corbett.webp" alt="" width="32" height="32" />
+                <span>By {d.author} &middot; {date} &middot; {readingMinutes} min read</span>
+              </p>
+            </div>
+            {stories.length > 1 && (
+              <nav class="tp-plan" aria-label="The plan">
+                <p class="tp-eyebrow">The plan, in order</p>
+                <ol>
+                  {stories.map((s) => (
+                    <li><a href={`#${s.slug}`}><span>{s.n}</span>{s.text}</a></li>
+                  ))}
+                </ol>
+              </nav>
+            )}
+          </div>
+        </header>
+      )
+    }
+
+    {/* ---------------- Viral or Signal ---------------- */}
+    {
+      type === 'viral' && (
+        <header class="tp-hero">
+          <div class="container">
+            <p class="tp-tag">{label}</p>
+            <h1>{d.title}</h1>
+            <p class="tp-dek">{dek}</p>
+            <p class="tp-by">
+              <img src="/images/taylor-corbett.webp" alt="" width="32" height="32" />
+              <span>By {d.author} &middot; {date} &middot; {readingMinutes} min read</span>
+            </p>
+          </div>
+        </header>
+      )
+    }
+
+    <div class="container tp-main">
+      {
+        type === 'grow' && d.stats && (
+          <div class="tp-stats-wrap">
+            <div class="tp-stats">
+              {d.stats.map((s) => (
+                <div><b>{s.value}</b><span>{s.label}</span></div>
+              ))}
+            </div>
+            {d.statsSource && <p class="tp-src">Source: {d.statsSource}</p>}
+          </div>
+        )
+      }
+
+      {
+        type === 'viral' && d.numbers && (
+          <div class="tp-numbers-wrap">
+            <div class="tp-numbers">
+              {d.numbers.map((s) => (
+                <div><b>{s.value}</b><span>{s.label}</span></div>
+              ))}
+            </div>
+            {d.numbersSource && <p class="tp-src">{d.numbersSource}</p>}
+          </div>
+        )
+      }
+
+      <div class="tp-grid">
+        {
+          type === 'ai-news' && items.length > 1 && (
+            <nav class="tp-index" aria-label="Stories in this post" data-spy>
+              <p class="tp-eyebrow">In this week's news</p>
+              <ol>
+                {items.map((s) => (
+                  <li>
+                    <a href={`#${s.slug}`}>
+                      <span>{s.story ? s.n : '·'}</span>
+                      {s.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )
+        }
+
+        <div class="tp-body-col">
+          {type === 'viral' && d.image && (
+            <img class="tp-body-img" src={d.image} alt={d.imageAlt ?? ''} width="1200" height="800" />
+          )}
+          {type === 'grow' && d.image && (
+            <img class="tp-body-img" src={d.image} alt={d.imageAlt ?? ''} width="1200" height="800" />
+          )}
+          <div class="prose post-body tp-body" set:html={bodyHtml} />
+        </div>
+
+        {
+          type === 'viral' && d.timeline && (
+            <aside class="tp-timeline" aria-label="Timeline">
+              <p class="tp-eyebrow">The timeline</p>
+              <ol>
+                {d.timeline.map((t) => (
+                  <li><b>{t.date}</b><span>{t.text}</span></li>
+                ))}
+              </ol>
+            </aside>
+          )
+        }
+      </div>
+
+      <div class="tp-foot">
+        <AuthorBlock />
+      </div>
+    </div>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="section tp-related" aria-labelledby="related-heading">
+        <div class="container">
+          <h2 id="related-heading">Recent writing</h2>
+          <ul class="tp-related-list">
+            {related.map((item) => (
+              <PostCard
+                title={item.data.title}
+                description={item.data.description}
+                date={item.data.date}
+                href={postPath(item)}
+              />
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <CTABlock />
+</Base>
+
+<script>
+  /* Story index: marks the story you're reading. The list itself is plain
+     links, so it works without this. */
+  const nav = document.querySelector('[data-spy]');
+  if (nav) {
+    const links = [...nav.querySelectorAll('a')];
+    const targets = links
+      .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+      .filter(Boolean) as HTMLElement[];
+    const mark = () => {
+      let cur = 0;
+      targets.forEach((t, i) => {
+        if (t.getBoundingClientRect().top < window.innerHeight * 0.3) cur = i;
+      });
+      links.forEach((a, i) => a.toggleAttribute('aria-current', i === cur));
+      const on = links[cur];
+      const list = nav.querySelector('ol');
+      if (on && list && list.scrollWidth > list.clientWidth) {
+        const li = on.parentElement as HTMLElement;
+        list.scrollLeft = li.offsetLeft - list.clientWidth / 2 + li.offsetWidth / 2;
+      }
+    };
+    mark();
+    window.addEventListener('scroll', mark, { passive: true });
+  }
+</script>
