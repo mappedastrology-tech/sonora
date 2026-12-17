@@ -94,6 +94,12 @@ const ext = { target: '_blank', rel: 'noopener' };
   .todo b { color: var(--ink); }
 
 
+  .news { background: var(--ink); border-color: var(--ink); }
+  .news .ph { color: var(--accent); }
+  .news .nl { color: var(--paper); }
+  .news :global(.btn) { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+  .news :global(.btn:hover) { background: var(--paper); border-color: var(--paper); }
+  .news :global(input[type='email']) { border-color: transparent; }
   .nl { color: var(--body); font-size: 14.5px; line-height: 1.5; margin: 0 0 14px; }
   .news :global(label) { display: none; }
 
