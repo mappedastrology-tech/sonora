@@ -6,6 +6,7 @@
  */
 import topicsData from '../data/newsroom-topics.json';
 import { ALL_STORIES, formatDay, SHOW_UNCHECKED } from '../lib/newsroom';
+import NewsletterForm from './NewsletterForm.astro';
 
 const byId = new Map(ALL_STORIES.map((s) => [s.id, s]));
 const showTopics = topicsData.checked || SHOW_UNCHECKED;
@@ -54,6 +55,11 @@ const ext = { target: '_blank', rel: 'noopener' };
             ))}
           </ol>
         </div>
+        <div class="panel news">
+          <p class="ph">Get the newsletter</p>
+          <p class="nl">A monthly email on search and pipeline, with the marketing trends, AI search shifts and resources worth your time.</p>
+          <NewsletterForm id="newsroom-newsletter" variant="page" label="" />
+        </div>
       </div>
     </div>
   </div>
@@ -87,6 +93,9 @@ const ext = { target: '_blank', rel: 'noopener' };
   .todo p { margin: 0; color: var(--body); font-size: 14.5px; line-height: 1.45; }
   .todo b { color: var(--ink); }
 
+
+  .nl { color: var(--body); font-size: 14.5px; line-height: 1.5; margin: 0 0 14px; }
+  .news :global(label) { display: none; }
 
   @media (max-width: 900px) {
     .bgrid { grid-template-columns: 1fr; }
