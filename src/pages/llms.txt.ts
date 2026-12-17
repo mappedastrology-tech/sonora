@@ -46,6 +46,11 @@ ${services}
 - [Blog](${url('/blog')}): Working notes on search, positioning, and what buyers do before they contact you.
 ${writing}
 
+## Newsroom
+
+- [The Sonora Newsroom](${url('/newsroom')}): Marketing news sorted by category, each story linked to its original reporting.
+- [AI in marketing](${url('/newsroom/ai')}), [B2B](${url('/newsroom/b2b')}), [Brands](${url('/newsroom/brands')}), [Small business](${url('/newsroom/grow')})
+
 ## Contact
 
 - [Book a call](${url('/book')})

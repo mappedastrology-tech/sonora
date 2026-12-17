@@ -110,10 +110,12 @@ export const NAV_LINKS = [
   { label: 'Why now', href: '/why-now' },
   { label: 'About', href: '/about' },
   { label: 'Blog', href: '/blog' },
+  { label: 'Newsroom', href: '/newsroom' },
 ] as const;
 
 /** Human-readable label for a path, used to build breadcrumbs. */
 export const PAGE_LABELS: Record<string, string> = {
+  '/newsroom': 'Newsroom',
   '/method': 'Method',
   '/services': 'Services',
   '/about': 'About',
