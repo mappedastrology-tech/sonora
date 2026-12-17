@@ -1,0 +1,122 @@
+---
+/**
+ * Top of the newsroom: what's moving this week, what to do about it, and what
+ * Sonora tracks. Topics come from src/data/newsroom-topics.json (written by the
+ * newsroom scheduled task and checked before production shows them); the
+ * tracking numbers are counted from src/data/newsroom.json at build time.
+ */
+import topicsData from '../data/newsroom-topics.json';
+import { ALL_STORIES, UPDATED, weekOf, formatDay, SHOW_UNCHECKED } from '../lib/newsroom';
+
+const byId = new Map(ALL_STORIES.map((s) => [s.id, s]));
+const showTopics = topicsData.checked || SHOW_UNCHECKED;
+const topics = showTopics
+  ? topicsData.topics.map((t) => ({ ...t, items: t.stories.map((id) => byId.get(id)).filter(Boolean) }))
+      .filter((t) => t.items.length > 0)
+  : [];
+const thisWeek = weekOf(UPDATED);
+const weekCount = ALL_STORIES.filter((s) => weekOf(s.date) === thisWeek).length;
+const sources = new Set(ALL_STORIES.map((s) => s.outlet)).size;
+const viral = ALL_STORIES.filter((s) => s.viral).length;
+const ext = { target: '_blank', rel: 'noopener' };
+---
+{topics.length > 0 && (
+<section class="brief" aria-labelledby="brief-heading">
+  <div class="container">
+    <div class="bhead">
+      <h2 id="brief-heading">This week in marketing</h2>
+      <p>Week of {formatDay(topicsData.week, { month: 'long', day: 'numeric' })}</p>
+    </div>
+    <div class="bgrid">
+      <div class="panel moving">
+        <p class="ph">What's moving</p>
+        <ol>
+          {topics.map((t, i) => (
+            <li class={`t t${i % 5}`}>
+              <div class="tt">
+                <h3>{t.name}</h3>
+                <span class="cnt">{t.items.length} stories</span>
+              </div>
+              <p class="tk">{t.takeaway}</p>
+              <p class="src">
+                {t.items.map((s, j) => (
+                  <>{j > 0 && <span aria-hidden="true"> · </span>}<a href={s!.url} {...ext} title={s!.title}>{s!.outlet} ↗</a></>
+                ))}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="side">
+        <div class="panel todo">
+          <p class="ph">What to do about it</p>
+          <ol>
+            {topics.map((t, i) => (
+              <li><span class="n">{i + 1}</span><p><b>{t.name}.</b> {t.action}</p></li>
+            ))}
+          </ol>
+        </div>
+        <div class="panel track">
+          <p class="ph">What Sonora tracks</p>
+          <dl>
+            <div><dd>{weekCount}</dd><dt>stories this week</dt></div>
+            <div><dd>{ALL_STORIES.length}</dd><dt>stories filed</dt></div>
+            <div><dd>{sources}</dd><dt>sources we read</dt></div>
+            <div><dd><a href="/newsroom/viral">{viral}</a></dd><dt><a href="/newsroom/viral">going viral →</a></dt></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+)}
+
+<style>
+  .brief { background: var(--paper); padding: 34px 0 40px; border-bottom: 1px solid var(--rule); }
+  .bhead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+  .bhead h2 { font-family: var(--font-heading); font-size: 1.7rem; color: var(--ink); margin: 0; }
+  .bhead p { color: var(--muted); font-size: 14px; margin: 0; }
+  .bgrid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .side { display: grid; gap: 20px; }
+  .panel { border-radius: 4px; padding: 22px 24px; }
+  .ph { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; margin: 0 0 10px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+
+  .moving { background: var(--paper-raised); border: 1px solid var(--rule); }
+  .moving .ph { color: var(--ink); }
+  .t { padding: 14px 0 14px 18px; border-top: 1px solid var(--rule); position: relative; }
+  .t:first-child { border-top: 0; padding-top: 4px; }
+  .t::before { content: ''; position: absolute; left: 0; top: 18px; width: 8px; height: 12px; border-radius: 5px 5px 1px 1px; }
+  .t:first-child::before { top: 8px; }
+  .t0::before { background: var(--accent); }
+  .t1::before { background: var(--ink); }
+  .t2::before { background: var(--rose); }
+  .t3::before { border: 2px solid var(--ink); box-sizing: border-box; }
+  .t4::before { border: 2px solid var(--accent); box-sizing: border-box; }
+  .tt { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .tt h3 { font-family: var(--font-heading); font-size: 1.12rem; color: var(--ink); margin: 0; }
+  .cnt { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .tk { color: var(--body); font-size: 15px; line-height: 1.5; margin: 5px 0 6px; }
+  .src { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .src a { color: var(--ink); font-weight: 600; border-bottom: 1px solid var(--rule); }
+
+  .todo { background: var(--accent); }
+  .todo .ph { color: var(--ink); }
+  .todo li { display: grid; grid-template-columns: 26px 1fr; gap: 6px; padding: 9px 0; border-top: 1px solid rgba(12, 10, 62, 0.16); }
+  .todo li:first-child { border-top: 0; padding-top: 2px; }
+  .todo .n { font-family: var(--font-heading); font-weight: 600; font-size: 1.2rem; color: var(--ink); line-height: 1.3; }
+  .todo p { margin: 0; color: var(--ink); font-size: 14.5px; line-height: 1.45; }
+
+  .track { background: var(--ink); }
+  .track .ph { color: var(--accent); }
+  .track dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 18px; margin: 0; }
+  .track dd { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 1.9rem; line-height: 1.1; color: var(--paper); }
+  .track dd a { color: var(--accent); }
+  .track dt { font-size: 13px; color: var(--muted-on-ink); }
+  .track dt a { color: var(--accent); }
+
+  @media (max-width: 900px) {
+    .bgrid { grid-template-columns: 1fr; }
+    .bhead { flex-direction: column; gap: 2px; }
+  }
+</style>

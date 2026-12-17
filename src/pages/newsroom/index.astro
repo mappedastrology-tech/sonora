@@ -6,8 +6,7 @@
 import Base from '../../layouts/Base.astro';
 import NewsroomNav from '../../components/NewsroomNav.astro';
 import StoryArt from '../../components/StoryArt.astro';
-import NewsDashboard from '../../components/NewsDashboard.astro';
-const variant = (['board', 'ticker'].includes(process.env.NEWS_DASH ?? '') ? process.env.NEWS_DASH : 'mixed') as 'board' | 'ticker' | 'mixed';
+import NewsBriefing from '../../components/NewsBriefing.astro';
 import { ALL_STORIES, CATEGORIES, UPDATED, storiesIn, weekOf, formatDay } from '../../lib/newsroom';
 import { breadcrumbSchema } from '../../lib/schema';
 import { absoluteUrl } from '../../lib/site';
@@ -17,7 +16,6 @@ const lead = ALL_STORIES.find((s) => s.summary) ?? ALL_STORIES[0];
 const top = ALL_STORIES.filter((s) => s !== lead).slice(0, 5);
 const thisWeek = weekOf(UPDATED);
 const weekCount = ALL_STORIES.filter((s) => weekOf(s.date) === thisWeek).length;
-const sources = new Set(ALL_STORIES.map((s) => s.outlet)).size;
 const panels = ['p-paper', 'p-raised', 'p-ink', 'p-raised'];
 const byCategory = CATEGORIES.map((c) => ({
   ...c,
@@ -68,9 +66,10 @@ const schema = [
 
   <NewsroomNav current="front" />
 
-  <NewsDashboard variant={variant} />
+  <NewsBriefing />
 
   <section class="front" aria-label="Today's top stories">
+    <div class="container"><p class="fp">The front page</p></div>
     <div class="container fgrid">
       <article class="lead">
         <a href={lead.url} {...ext}><StoryArt story={lead} ratio="16 / 9" eager /></a>
@@ -78,11 +77,6 @@ const schema = [
         <h2><a href={lead.url} {...ext}>{lead.title}</a></h2>
         {lead.summary && <p class="dek">{lead.summary}</p>}
         <p class="by">{lead.outlet} ↗ · {formatDay(lead.date, { month: 'long', day: 'numeric' })}</p>
-        <dl class="nums">
-          <div><dd>{weekCount}</dd><dt>stories this week</dt></div>
-          <div><dd>{ALL_STORIES.length}</dd><dt>stories filed</dt></div>
-          <div><dd>{sources}</dd><dt>sources we read</dt></div>
-        </dl>
       </article>
       <aside class="tops" aria-label="Top stories">
         <p class="lbl">Top stories</p>
@@ -156,6 +150,7 @@ const schema = [
 </Base>
 
 <style>
+  .fp { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--ink); border-top: 3px solid var(--ink); padding-top: 10px; margin: 0 0 22px; }
   .mast { text-align: center; padding: 56px 0 26px; }
   .issue { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
   .mast h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); letter-spacing: -0.045em; margin-top: 8px; }
@@ -168,10 +163,6 @@ const schema = [
   .kick { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); font-weight: 700; margin-top: 18px; display: inline-block; border-bottom: 3px solid var(--accent); }
   .dek { color: var(--body); margin-top: 10px; font-size: 17px; line-height: 1.6; }
   .by { font-size: 13px; color: var(--muted); margin-top: 8px; }
-  .nums { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 28px; border-top: 2px solid var(--ink); }
-  .nums div { padding-top: 14px; }
-  .nums dd { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 2.2rem; color: var(--ink); line-height: 1; }
-  .nums dt { font-size: 13px; color: var(--muted); margin-top: 6px; }
   .lbl { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--ink); padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
   .tops ol { list-style: none; padding: 0; margin: 0; }
   .tops li { display: grid; grid-template-columns: 40px 1fr; padding: 16px 0; border-bottom: 1px solid var(--rule); }

@@ -65,7 +65,7 @@ export const categoryBySlug = (slug: string) =>
  * the layout can be reviewed with real data. Production shows checked stories
  * only.
  */
-const SHOW_UNCHECKED = process.env.CONTEXT !== 'production';
+export const SHOW_UNCHECKED = process.env.CONTEXT !== 'production';
 
 export const ALL_STORIES: Story[] = (data.stories as Story[])
   .filter((story) => story.checked || SHOW_UNCHECKED)
