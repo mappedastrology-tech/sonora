@@ -53,3 +53,37 @@ export function extractFaqs(body: string): { question: string; answer: string }[
   }
   return faqs;
 }
+
+/**
+ * Question headings and the paragraph that answers each one.
+ *
+ * Most posts are written answer-first: an H2 asks the question a reader would
+ * type, and the paragraph under it answers it. A post with no "Common
+ * questions" section still gets those pairs in its structured data, because
+ * that is what an answer engine lifts. Only the first paragraph under each
+ * question is used, so the answer is the text a reader sees right there.
+ */
+export function extractQuestionAnswers(body: string): { question: string; answer: string }[] {
+  const faqs: { question: string; answer: string }[] = [];
+  const parts = body.split(/^##\s+/m).slice(1);
+  for (const part of parts) {
+    const [line, ...rest] = part.split('\n');
+    const question = line.replace(/^\d+\.\s+/, '').trim();
+    if (!question.endsWith('?')) continue;
+    const para = rest
+      .join('\n')
+      .split(/\n\s*\n/)
+      .map((p) => p.trim())
+      .find((p) => p && !p.startsWith('<') && !p.startsWith('!') && !p.startsWith('#') && !/^[-*]\s|^\d+\.\s/.test(p));
+    if (!para) continue;
+    const answer = para
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+      .replace(/[*_`]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (answer.length > 40) faqs.push({ question, answer });
+    if (faqs.length >= 10) break;
+  }
+  return faqs.length >= 2 ? faqs : [];
+}

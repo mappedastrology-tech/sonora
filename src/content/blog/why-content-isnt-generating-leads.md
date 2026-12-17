@@ -8,6 +8,8 @@ imageAlt: "The Sonora arch mark in gold on a deep navy field, with faint waves r
 topic: "Search"
 pullQuote: "Publishing more rarely helps. If you rank for questions nobody buys from, doubling output doubles the wrong thing."
 draft: false
+type: "guide"
+updated: 2026-12-17
 ---
 
 ## Why isn't my content generating leads?

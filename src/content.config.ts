@@ -32,7 +32,10 @@ const blog = defineCollection({
     /* Which social lane the post belongs to. Picks the page layout; a post
        without one keeps the standard article page. Weekly roundups are also
        recognised by slug (src/lib/post-type.mjs). */
-    type: z.enum(['ai-news', 'b2c', 'b2b', 'grow', 'viral']).optional(),
+    type: z.enum(['ai-news', 'b2c', 'b2b', 'grow', 'viral', 'guide']).optional(),
+    /** Shorter title and description for search results only; the page keeps its own. */
+    seoTitle: z.string().max(60).optional(),
+    seoDescription: z.string().max(155).optional(),
     /* A short line under the headline. Falls back to a shortened description. */
     dek: z.string().optional(),
     /* Grow your business: the headline numbers and who measured them. */

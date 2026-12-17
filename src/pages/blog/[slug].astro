@@ -2,11 +2,11 @@
 import { render } from 'astro:content';
 import Post from '../../layouts/Post.astro';
 import TypedPost from '../../layouts/TypedPost.astro';
-import { inferType, sectionsFromMarkdown } from '../../lib/post-type.mjs';
+import { TYPE_LABEL, inferType, sectionsFromMarkdown } from '../../lib/post-type.mjs';
 import {
   getPublishedPosts,
   postPath,
-  extractFaqs,
+  extractFaqs, extractQuestionAnswers,
   type Post as PostEntry,
 } from '../../lib/posts';
 import { readingTime } from '../../lib/format';
@@ -54,7 +54,10 @@ const schema = [
     title: post.data.title,
     description: post.data.description,
     date: post.data.date,
+    updated: post.data.updated,
     author: post.data.author,
+    section: type ? TYPE_LABEL[type] : 'Guide',
+    wordCount: (post.body ?? '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length,
     image: ogImage,
     imageAlt: post.data.imageAlt,
   }),
@@ -68,7 +71,8 @@ const schema = [
 /* A post that answers questions says so in its structured data. Google narrowed
    FAQ rich results to a few sectors, but this is what an answer engine reads to
    lift a question and its answer intact. */
-const faqs = extractFaqs(post.body ?? '');
+const faqSection = extractFaqs(post.body ?? '');
+const faqs = faqSection.length ? faqSection : extractQuestionAnswers(post.body ?? '');
 if (faqs.length) schema.push(faqSchema(faqs, path));
 ---
 

@@ -15,7 +15,7 @@ import PostCard from '../components/PostCard.astro';
 import { formatDate } from '../lib/format';
 import type { Post } from '../lib/posts';
 import { postPath } from '../lib/posts';
-import { TYPE_LABEL, splitNumber, firstSentence, sectionize } from '../lib/post-type.mjs';
+import { TYPE_LABEL, splitNumber, firstSentence, sectionize, lookOf, searchTitle } from '../lib/post-type.mjs';
 import '../styles/post-types.css';
 
 interface Heading { depth: number; slug: string; text: string }
@@ -23,7 +23,7 @@ interface Section { heading: string; story: boolean; n?: number; total: number; 
 
 interface Props {
   post: Post;
-  type: 'ai-news' | 'b2c' | 'b2b' | 'grow' | 'viral';
+  type: 'ai-news' | 'b2c' | 'b2b' | 'grow' | 'viral' | 'guide';
   headings: Heading[];
   sections: Section[];
   readingMinutes: number;
@@ -57,8 +57,9 @@ const items = headings.map((h, i) => {
 const stories = items.filter((x) => x.story);
 
 /* Grow: "Marketing for Dentists: How to..." -> lead "Marketing for Dentists:" */
+const look = lookOf(type);
 const colon = d.title.indexOf(':');
-const titleLead = type === 'grow' && colon > 0 ? d.title.slice(0, colon + 1) : null;
+const titleLead = look === 'grow' && colon > 0 ? d.title.slice(0, colon + 1) : null;
 const titleRest = titleLead ? d.title.slice(colon + 1).trim() : d.title;
 
 const label = TYPE_LABEL[type];
@@ -67,14 +68,14 @@ const bodyHtml = sectionize(await Astro.slots.render('default'), type, sections)
 ---
 
 <Base
-  title={`${d.title} — Sonora`}
-  description={d.description}
+  title={searchTitle(d)}
+  description={d.seoDescription ?? d.description}
   path={path}
   image={ogImage}
   ogType="article"
   schema={schema}
 >
-  <article class={`tp tp-${type}`}>
+  <article class={`tp tp-${look}${look !== type ? ` tp-${type}` : ''}`}>
     {/* ---------------- AI news roundup ---------------- */}
     {
       type === 'ai-news' && (
@@ -155,7 +156,7 @@ const bodyHtml = sectionize(await Astro.slots.render('default'), type, sections)
 
     {/* ---------------- Grow your business ---------------- */}
     {
-      type === 'grow' && (
+      look === 'grow' && (
         <header class="tp-hero">
           <div class="container tp-hero-in">
             <div class="tp-hero-text">
@@ -170,8 +171,8 @@ const bodyHtml = sectionize(await Astro.slots.render('default'), type, sections)
               </p>
             </div>
             {stories.length > 1 && (
-              <nav class="tp-plan" aria-label="The plan">
-                <p class="tp-eyebrow">The plan, in order</p>
+              <nav class="tp-plan" aria-label={type === 'guide' ? 'In this guide' : 'The plan'}>
+                <p class="tp-eyebrow">{type === 'guide' ? 'In this guide' : 'The plan, in order'}</p>
                 <ol>
                   {stories.map((s) => (
                     <li><a href={`#${s.slug}`}><span>{s.n}</span>{s.text}</a></li>
@@ -203,7 +204,7 @@ const bodyHtml = sectionize(await Astro.slots.render('default'), type, sections)
 
     <div class="container tp-main">
       {
-        type === 'grow' && d.stats && (
+        look === 'grow' && d.stats && (
           <div class="tp-stats-wrap">
             <div class="tp-stats">
               {d.stats.map((s) => (
@@ -251,7 +252,7 @@ const bodyHtml = sectionize(await Astro.slots.render('default'), type, sections)
           {type === 'viral' && d.image && (
             <img class="tp-body-img" src={d.image} alt={d.imageAlt ?? ''} width="1200" height="800" />
           )}
-          {type === 'grow' && d.image && (
+          {look === 'grow' && d.image && (
             <img class="tp-body-img" src={d.image} alt={d.imageAlt ?? ''} width="1200" height="800" />
           )}
           <div class="prose post-body tp-body" set:html={bodyHtml} />

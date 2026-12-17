@@ -27,6 +27,9 @@ timeline:
   - date: "Dec 14"
     text: "MultiPail sells out on Amazon"
 draft: false
+seoTitle: "How MultiPail, a $12 Bucket, Sold Out on Amazon"
+seoDescription: "MultiPail, a 5-gallon bucket with six built-in tools, sold out on Amazon after a demo video spread on Bluesky. Here's what B2B marketers can use."
+updated: 2026-12-17
 ---
 
 MultiPail, a 5-gallon bucket that sells for about $12, sold out on Amazon on Monday, December 14, after a video of its inventor demonstrating it spread on Bluesky the night before. The bucket had already sold just under 100,000 units in its first year with no paid marketing. I think the video did so well because it showed, in under a minute, six things the bucket does that nobody can see when it's sitting in a stack at the hardware store.

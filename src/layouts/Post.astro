@@ -1,4 +1,5 @@
 ---
+import { searchTitle } from '../lib/post-type.mjs';
 /**
  * Blog post shell. The reading experience is the point: one prose column at
  * 68 characters, body at 1.125rem, nothing in the margins competing with it.
@@ -26,8 +27,8 @@ const { title, description, date, image, imageAlt } = post.data;
 ---
 
 <Base
-  title={`${title} — Sonora`}
-  description={description}
+  title={searchTitle(post.data)}
+  description={post.data.seoDescription ?? description}
   path={path}
   image={ogImage}
   ogType="article"

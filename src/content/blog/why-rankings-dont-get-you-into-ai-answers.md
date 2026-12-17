@@ -8,6 +8,8 @@ imageAlt: "Sonora arch mark in navy on a warm paper field"
 topic: "AI answers"
 pullQuote: "Ranking well and being cited are two different systems, and most teams are still measuring only one of them."
 draft: false
+type: "guide"
+updated: 2026-12-17
 ---
 
 ## Why doesn't my site show up in AI answers?

@@ -8,6 +8,8 @@ imageAlt: "An open notebook of handwritten customer questions beside a laptop sh
 topic: "AI answers"
 pullQuote: "AI tools pass over pages that don't state the exact fact the question needs, and your keyword reports now show fewer of the questions people ask."
 draft: false
+seoTitle: "Adding Statistics Barely Helps AI Tools Cite a Page"
+seoDescription: "Six marketing and AI stories, from a study that retested popular AI-visibility tactics to LinkedIn's December 20 export change."
 ---
 
 The most useful marketing news this week is a study showing that the AI-visibility tactics everyone copied from a 2024 paper, like adding statistics and quotations to a page, barely change how often AI tools cite it. What does work is finding the specific reason a page wasn't cited and fixing only that, which most often means adding the fact the question needed. The other five stories cover ChatGPT ads, Google's AI answers, YouTube, a survey on lost search data and a LinkedIn deadline.

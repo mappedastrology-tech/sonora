@@ -10,7 +10,7 @@
  * rehype plugin as well as the pages.
  */
 
-export const POST_TYPES = ['ai-news', 'b2c', 'b2b', 'grow', 'viral'];
+export const POST_TYPES = ['ai-news', 'b2c', 'b2b', 'grow', 'viral', 'guide'];
 
 export const TYPE_LABEL = {
   'ai-news': 'AI news roundup',
@@ -18,7 +18,19 @@ export const TYPE_LABEL = {
   b2b: 'The B2B Edit',
   grow: 'Grow your business',
   viral: 'What happened',
+  guide: 'Guide',
 };
+
+/* Guides use the Grow your business page, without step numbers. */
+export const lookOf = (type) => (type === 'guide' ? 'grow' : type);
+
+/** The <title> for search results: the post's seoTitle or title, with the
+ *  site name only when it still fits in about 60 characters. */
+export function searchTitle(data) {
+  const base = data.seoTitle ?? data.title;
+  const full = `${base} — Sonora`;
+  return full.length <= 60 ? full : base;
+}
 
 export function inferType(slug, data = {}) {
   if (data.type && POST_TYPES.includes(data.type)) return data.type;
@@ -97,7 +109,7 @@ export function firstSentence(md) {
 export function sectionize(html, type, sections) {
   const parts = html.split(/(?=<h2[\s>])/);
   const intro = /^\s*<h2[\s>]/.test(parts[0]) ? '' : parts.shift();
-  const word = type === 'grow' ? 'Step' : 'Story';
+  const word = type === 'grow' ? 'Step' : type === 'guide' ? 'Part' : 'Story';
 
   const mark = (chunk) =>
     chunk

@@ -599,3 +599,7 @@
   .tp-stats div { display: flex; align-items: center; gap: 16px; padding: 14px 18px; }
   .tp-stats b { font-size: 2rem; margin: 0; flex: none; }
 }
+
+/* Guides use the Grow page without step labels. */
+.tp-guide .tp-body .sec-story .sec-label { display: none; }
+.tp-guide .tp-body .sec-story .sec-label + h2 { margin-top: 0; }

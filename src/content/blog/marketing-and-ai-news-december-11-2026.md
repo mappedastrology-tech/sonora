@@ -8,6 +8,9 @@ imageAlt: "A marketer reading the news on her laptop at a wooden desk with a cup
 topic: "Search"
 pullQuote: "For a B2B team, the AI click rate that matters is the one on the pages that do the selling, not the site-wide average."
 draft: false
+seoTitle: "B2B Blog Posts Get Clicked More in Google's AI Answers"
+seoDescription: "Six marketing and AI stories, from new Search Console data on clicks from Google's AI answers to what blocking OpenAI's training bot costs in ChatGPT."
+updated: 2026-12-17
 ---
 
 The biggest marketing news this week is that Google finally shows how many people click through to your site from its AI answers, and the first study of that data says B2B software blog posts get clicked more in AI answers than in regular results. The other five stories fit around it: a quiet change to how Search Console labels branded searches, more people moving into Google's AI Mode, a forecast for ads inside AI answers, new posting tools on LinkedIn, and a study on what it costs to block OpenAI's training bot.
