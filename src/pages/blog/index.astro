@@ -1,21 +1,50 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PostIcon from '../../components/PostIcon.astro';
 import { getPublishedPosts, postPath } from '../../lib/posts';
 import { readingTime, formatDate } from '../../lib/format';
 import { breadcrumbSchema, blogSchema } from '../../lib/schema';
+import { inferType } from '../../lib/post-type.mjs';
 
 const path = '/blog';
 const posts = await getPublishedPosts();
 
-/* Newest post leads; the rest fill the grid. */
-const [featured, ...rest] = posts;
-
 /*
- * Filters come from the topics actually published, so the page can never offer
- * a filter that clears the grid.
+ * Each post belongs to one series: the social lane it came from, or Guides for
+ * the evergreen articles. The series drive the colored labels, the "latest in
+ * each series" row and the filter bar.
  */
-const topics = [...new Set(posts.map((post) => post.data.topic))].sort();
+const SERIES = [
+  { key: 'ai-news', name: 'AI news', bg: '#0C0A3E', fg: '#F3C677', ink: '#FAF7F2' },
+  { key: 'b2c', name: 'B2C Edit', bg: '#5e1a1a', fg: '#e9c9c0', ink: '#f6ecdf' },
+  { key: 'b2b', name: 'B2B Edit', bg: '#a9c2dc', fg: '#3b5470', ink: '#0C0A3E' },
+  { key: 'grow', name: 'Grow your business', bg: '#f9d7d2', fg: '#b33f62', ink: '#0C0A3E' },
+  { key: 'viral', name: 'Viral or Signal', bg: '#F26A2E', fg: '#0C0A3E', ink: '#ffffff' },
+  { key: 'guide', name: 'Guides', bg: '#F1ECE4', fg: '#6E6B85', ink: '#0C0A3E' },
+] as const;
+const byKey = Object.fromEntries(SERIES.map((s) => [s.key, s]));
+
+const items = posts.map((post) => {
+  const series = byKey[inferType(post.id, post.data) ?? 'guide'];
+  return {
+    post,
+    series,
+    href: postPath(post),
+    image: post.data.image ?? `/images/og/${post.id}.png`,
+    alt: post.data.imageAlt ?? '',
+    minutes: readingTime(post.body ?? ''),
+  };
+});
+
+const [featured, ...rest] = items;
+
+/* The newest post in each series, for the row under the lead story. Guides
+   stay out of the row; they are in the grid and the filter bar. */
+const latest = SERIES.filter((s) => s.key !== 'guide')
+  .map((s) => items.find((i) => i.series.key === s.key))
+  .filter(Boolean) as typeof items;
+
+/* Only series that have posts get a filter, so no filter can empty the grid. */
+const filters = SERIES.filter((s) => items.some((i) => i.series.key === s.key));
 
 const schema = [
   breadcrumbSchema([
@@ -33,6 +62,8 @@ const schema = [
 ];
 
 const countLabel = `${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`;
+const chipStyle = (s: (typeof SERIES)[number]) =>
+  `background:${s.bg};color:${['ai-news', 'b2c', 'viral'].includes(s.key) ? s.ink : s.fg}`;
 ---
 
 <Base
@@ -42,81 +73,89 @@ const countLabel = `${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`;
   schema={schema}
 >
   <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <h1>Blog</h1>
-        <p class="hero-lead">
-          Working notes on search, positioning, and what buyers do before they
-          contact you.
-        </p>
-      </div>
+    <div class="container">
+      <h1>Blog</h1>
+      <p class="hero-lead">
+        Marketing news, the best campaigns of the week, and worked examples for
+        growing a business.
+      </p>
 
       {
-        topics.length > 1 && (
-          <div class="filters" data-filters>
-            <button type="button" class="chip" data-topic="" aria-pressed="true">All</button>
-            {topics.map((topic) => (
-              <button type="button" class="chip" data-topic={topic} aria-pressed="false">
-                {topic}
-              </button>
-            ))}
-          </div>
+        featured && (
+          <a href={featured.href} class="feature">
+            <img src={featured.image} alt={featured.alt} width="1200" height="800" />
+            <div class="feature-body">
+              <span class="chip-label" style={chipStyle(featured.series)}>{featured.series.name}</span>
+              <h2>{featured.post.data.title}</h2>
+              <p class="dek">{featured.post.data.description}</p>
+              <p class="meta">
+                {formatDate(featured.post.data.date)} &middot; {featured.minutes} min read
+              </p>
+            </div>
+          </a>
+        )
+      }
+
+      {
+        latest.length > 1 && (
+          <>
+            <p class="row-label">The latest in each series</p>
+            <ul class="series-row">
+              {latest.map((i) => (
+                <li>
+                  <a href={i.href} style={`background:${i.series.bg}`}>
+                    <span style={`color:${['ai-news', 'b2c', 'viral'].includes(i.series.key) ? i.series.ink : i.series.fg}`}>
+                      {i.series.name}
+                    </span>
+                    <b style={`color:${i.series.ink}`}>{i.post.data.title}</b>
+                    <em style={`color:${i.series.ink}`}>{formatDate(i.post.data.date)}</em>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
         )
       }
     </div>
   </section>
 
+  {/* Pinned to the top of the screen while you scroll the grid. */}
   {
-    featured && (
-      <section class="section featured-wrap" aria-label="Latest post">
+    filters.length > 1 && (
+      <nav class="filter-bar" aria-label="Filter posts by series" data-filters>
         <div class="container">
-          <a
-            href={postPath(featured)}
-            class="feature"
-            data-post
-            data-topic={featured.data.topic}
-            data-reveal
-          >
-            <div class="feature-body">
-              <p class="meta">
-                <PostIcon topic={featured.data.topic} size={13} />
-                <span class="topic">{featured.data.topic}</span>
-                <span class="sep">&middot;</span>
-                <span class="date">{formatDate(featured.data.date)}</span>
-              </p>
-              <h2>{featured.data.title}</h2>
-              <p class="dek">{featured.data.description}</p>
-              <p class="byline">
-                <span class="author">{featured.data.author}</span>
-                <span class="sep">&middot;</span>
-                <span>{readingTime(featured.body ?? '')} min read</span>
-              </p>
-            </div>
-
-            <div class="feature-quote">
-              {featured.data.pullQuote && <p>&ldquo;{featured.data.pullQuote}&rdquo;</p>}
-            </div>
-          </a>
+          <ul>
+            <li><button type="button" data-series="" aria-pressed="true">All</button></li>
+            {filters.map((s) => (
+              <li>
+                <button type="button" data-series={s.key} aria-pressed="false">
+                  <i style={`background:${s.key === 'grow' || s.key === 'guide' ? s.fg : s.bg}`} />
+                  {s.name}
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
-      </section>
+      </nav>
     )
   }
 
-  <section class="section grid-wrap" aria-label="All posts">
+  <section class="grid-wrap" aria-label="All posts">
     <div class="container">
       {
         rest.length > 0 ? (
           <ul class="cards">
-            {rest.map((post) => (
-              <li data-post data-topic={post.data.topic}>
-                <a href={postPath(post)}>
-                  <PostIcon topic={post.data.topic} size={26} />
-                  <p class="topic">{post.data.topic}</p>
-                  <p class="card-title">{post.data.title}</p>
-                  <p class="dek">{post.data.description}</p>
-                  <p class="card-meta">
-                    {formatDate(post.data.date)} &middot; {readingTime(post.body ?? '')} min read
-                  </p>
+            {rest.map((i) => (
+              <li data-post data-series={i.series.key}>
+                <a href={i.href}>
+                  <img src={i.image} alt={i.alt} width="1200" height="800" loading="lazy" />
+                  <div class="card-body">
+                    <span class="chip-label" style={chipStyle(i.series)}>{i.series.name}</span>
+                    <p class="card-title">{i.post.data.title}</p>
+                    <p class="card-meta">
+                      {formatDate(i.post.data.date)} &middot; {i.minutes} min read
+                    </p>
+                  </div>
                 </a>
               </li>
             ))}
@@ -146,202 +185,232 @@ const countLabel = `${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`;
 
 <script>
   /*
-   * Topic filters. Progressive enhancement: without the script every post is
-   * listed and the chips are hidden by CSS, so nothing is unreachable.
-   *
-   * The count line reports what is on screen, so it cannot claim ten posts
-   * while showing two.
+   * Series filters. Progressive enhancement: without the script every post is
+   * listed and the bar is hidden by CSS, so nothing is unreachable. The lead
+   * story stays put; the filter acts on the grid below the bar.
    */
-  const filters = document.querySelector<HTMLElement>('[data-filters]');
+  const bar = document.querySelector<HTMLElement>('[data-filters]');
   const count = document.querySelector<HTMLElement>('[data-count]');
-
-  if (filters && count) {
-    const chips = Array.from(filters.querySelectorAll<HTMLButtonElement>('.chip'));
-    const items = Array.from(document.querySelectorAll<HTMLElement>('[data-post]'));
-
-    chips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        const wanted = chip.dataset.topic ?? '';
-
-        chips.forEach((other) => other.setAttribute('aria-pressed', String(other === chip)));
-
+  if (bar && count) {
+    const buttons = Array.from(bar.querySelectorAll<HTMLButtonElement>('button'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-post]'));
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const wanted = button.dataset.series ?? '';
+        buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
         let shown = 0;
-        items.forEach((item) => {
-          const match = !wanted || item.dataset.topic === wanted;
-          item.hidden = !match;
+        cards.forEach((card) => {
+          const match = !wanted || card.dataset.series === wanted;
+          card.hidden = !match;
           if (match) shown += 1;
         });
-
-        count.textContent = `${shown} ${shown === 1 ? 'post' : 'posts'}${
-          wanted ? ` in ${wanted}` : ''
-        }`;
+        const name = wanted ? button.textContent?.trim() : '';
+        count.textContent = `${shown} ${shown === 1 ? 'post' : 'posts'}${name ? ` in ${name}` : ''}`;
       });
     });
   }
 </script>
 
 <style>
-  /* ---- Hero ---- */
+  /* ---- Hero and lead story ---- */
   .hero {
     padding-block: clamp(48px, 6vw, 80px) 0;
   }
 
-  .hero-grid {
-    display: grid;
-    gap: clamp(28px, 3.5vw, 40px);
-  }
-
   .hero h1 {
-    font-size: clamp(2.5rem, 5.4vw, 3.75rem);
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
     line-height: 1.02;
     letter-spacing: -0.04em;
   }
 
   .hero-lead {
     margin-top: 10px;
-    font-size: clamp(1.0625rem, 1.5vw, 1.125rem);
-    color: var(--muted);
-    max-width: 62ch;
+    font-size: clamp(1.0625rem, 1.5vw, 1.15rem);
+    max-width: 52ch;
   }
 
-  /* Chips do nothing without the script, so they are not shown without it. */
-  .filters {
-    display: none;
-    gap: 8px;
-    flex-wrap: wrap;
+  .chip-label {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 99px;
+    line-height: 1;
+    align-self: flex-start;
   }
 
-  :global(html.js) .filters {
+  .feature {
+    position: relative;
+    display: block;
+    margin-top: clamp(28px, 3.5vw, 40px);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .feature img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (min-width: 800px) {
+    .feature img {
+      aspect-ratio: 21 / 9;
+    }
+  }
+
+  .feature-body {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 110px clamp(20px, 4vw, 40px) clamp(22px, 3vw, 34px);
+    background: linear-gradient(transparent, rgba(12, 10, 62, 0.94));
+  }
+
+  .feature h2 {
+    color: #fff;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    max-width: 28ch;
+    margin: 12px 0 10px;
+  }
+
+  .feature .dek {
+    color: #e9e7f5;
+    max-width: 60ch;
+    margin: 0 0 8px;
+  }
+
+  .feature .meta {
+    font-size: 0.85rem;
+    color: #c9c6e2;
+    margin: 0;
+  }
+
+  @media (max-width: 699px) {
+    .feature .dek {
+      display: none;
+    }
+  }
+
+  /* ---- Latest in each series ---- */
+  .row-label {
+    margin: clamp(32px, 4vw, 44px) 0 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .series-row {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(200px, 1fr);
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .series-row a {
     display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    min-height: 190px;
+    padding: 18px;
+    border-radius: 10px;
+    transition: transform 140ms ease-out;
   }
 
-  .chip {
+  .series-row a:hover {
+    transform: translateY(-2px);
+  }
+
+  .series-row span {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .series-row b {
+    flex: 1;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.98rem;
+    line-height: 1.3;
+  }
+
+  .series-row em {
+    font-style: normal;
+    font-size: 0.8rem;
+    opacity: 0.85;
+  }
+
+  /* ---- Filter bar, pinned while scrolling ---- */
+  .filter-bar {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    margin-top: clamp(32px, 4vw, 44px);
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  :global(html.js) .filter-bar {
+    display: block;
+  }
+
+  .filter-bar ul {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 12px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filter-bar button {
     font: inherit;
-    font-size: 15px;
-    padding: 9px 16px;
-    border-radius: 2px;
-    background: transparent;
-    color: var(--body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 7px 14px;
+    border-radius: 99px;
     border: 1px solid var(--rule);
+    background: var(--paper-raised);
+    color: var(--ink);
     cursor: pointer;
-    transition: border-color 120ms ease-out;
   }
 
-  .chip:hover {
-    border-color: var(--accent);
+  .filter-bar button i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 7px;
+    vertical-align: 1px;
   }
 
-  .chip[aria-pressed='true'] {
+  .filter-bar button[aria-pressed='true'] {
     background: var(--ink);
     color: var(--paper);
     border-color: var(--ink);
   }
 
-  /* ---- Featured ---- */
-  .featured-wrap {
-    padding-block: clamp(28px, 3.5vw, 40px) 0;
-  }
-
-  .feature {
-    display: grid;
-    align-items: stretch;
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-    background: var(--paper-raised);
-    overflow: hidden;
-    transition: border-color 140ms ease-out, transform 140ms ease-out;
-  }
-
-  @media (min-width: 900px) {
-    .feature {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
-    }
-  }
-
-  .feature:hover {
-    border-color: var(--ink);
-    transform: translateY(-2px);
-  }
-
-  .feature-body {
-    padding: clamp(28px, 3.5vw, 38px) clamp(24px, 3.5vw, 40px);
-  }
-
-  .meta {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .meta .topic {
-    color: var(--ink);
-  }
-
-  /* Halved opacity put these at 2:1. They are punctuation, but they are still
-     text, and inheriting the muted colour they sit beside costs nothing. */
-  .sep {
-    opacity: 1;
-  }
-
-  .meta .date {
-    letter-spacing: 0.02em;
-    text-transform: none;
-    font-weight: 500;
-  }
-
-  .feature h2 {
-    margin-top: 16px;
-    font-size: clamp(1.625rem, 2.8vw, 2.125rem);
-    line-height: 1.12;
-    letter-spacing: -0.03em;
-    max-width: 26ch;
-  }
-
-  .dek {
-    margin-top: 14px;
-    font-size: clamp(1rem, 1.4vw, 1.125rem);
-    color: var(--body);
-    max-width: 52ch;
-  }
-
-  .byline {
-    margin-top: 26px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-size: 15px;
-    color: var(--muted);
-  }
-
-  .byline .author {
-    font-weight: 600;
-    color: var(--ink);
-  }
-
-  /* The quote panel is the only ink on the card, so it carries the gold. */
-  .feature-quote {
-    background: var(--ink);
-    padding: clamp(28px, 3.5vw, 38px) clamp(24px, 3.5vw, 36px);
-    display: flex;
-    align-items: flex-end;
-  }
-
-  .feature-quote p {
-    font-family: var(--font-heading);
-    font-weight: 500;
-    font-size: clamp(1.125rem, 1.8vw, 1.3125rem);
-    line-height: 1.35;
-    color: var(--accent);
-  }
-
   /* ---- The grid ---- */
   .grid-wrap {
-    padding-block: clamp(32px, 4vw, 44px) 0;
+    padding-top: 28px;
   }
 
   .cards {
@@ -349,7 +418,7 @@ const countLabel = `${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 2px 40px;
+    gap: 24px;
   }
 
   @media (min-width: 640px) {
@@ -364,12 +433,6 @@ const countLabel = `${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`;
     }
   }
 
-  .cards li {
-    border-top: 1px solid var(--rule);
-  }
-
-  /* A filtered-out card is hidden, and `display: flex` on the link below would
-     otherwise outrank the user agent's rule on the li. */
   .cards li[hidden] {
     display: none;
   }
@@ -378,42 +441,45 @@ const countLabel = `${posts.length} ${posts.length === 1 ? 'post' : 'posts'}`;
     display: flex;
     flex-direction: column;
     height: 100%;
-    padding: 26px 0 32px;
-    transition: opacity 140ms ease-out;
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 140ms ease-out, transform 140ms ease-out;
   }
 
   .cards a:hover {
-    opacity: 0.72;
+    border-color: var(--ink);
+    transform: translateY(-2px);
   }
 
-  .cards .topic {
-    margin-top: 14px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
+  .cards img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 16px 18px 18px;
   }
 
   .card-title {
-    margin-top: 12px;
+    margin: 10px 0 0;
     font-family: var(--font-heading);
     font-weight: 600;
-    font-size: clamp(1.25rem, 1.9vw, 1.4375rem);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+    font-size: 1.08rem;
+    line-height: 1.3;
     color: var(--ink);
   }
 
-  .cards .dek {
-    margin-top: 10px;
-    font-size: 17px;
-  }
-
   .card-meta {
-    margin-top: auto;
-    padding-top: 20px;
-    font-size: 15px;
+    margin: auto 0 0;
+    padding-top: 12px;
+    font-size: 0.8rem;
     color: var(--muted);
   }
 
