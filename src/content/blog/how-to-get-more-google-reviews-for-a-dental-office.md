@@ -51,9 +51,24 @@ People care how recent your reviews are, and that number is rising fast. In Brig
 
 That changes what a strong review profile looks like. An office with 200 reviews whose newest one is from 2023 looks worse to a new patient than an office with 60 reviews and three from this week. Asking every patient keeps a few fresh reviews coming in every week, which a once-a-year push can't do.
 
+<figure class="chart wp band band-navy" data-type="rings" data-color="navy" data-kicker="How recent is recent enough?" data-title="People want reviews from the last few weeks" data-sub="Share of people who want reviews from…">
+<ul>
+<li data-value="74" data-label="the last three months">74% of people look for reviews from the last three months.</li>
+<li data-value="32" data-note="up from 20%" data-label="the last two weeks">32% look for reviews from the last two weeks, up from 20%.</li>
+<li data-value="18" data-label="the last week">18% are only swayed by reviews from the last week.</li>
+</ul>
+<figcaption>Source: BrightLocal Local Consumer Review Survey, 2026</figcaption>
+</figure>
+
 ## How quickly should you reply to reviews, and what should you say?
 
 Reply to every review within a day, and write each reply yourself. BrightLocal found that 89% of people expect the owner to reply to reviews. 19% expect a reply the same day, up from 6% the year before, 32% want one by the next day, and 81% expect one within a week. 80% are likely to use a business that responds to all of its reviews, and 42% are unlikely to use one that ignores them.
+
+<figure class="chart wp" data-type="ring" data-color="sky" data-kicker="Replies" data-title="89% of people expect the owner to reply to reviews">
+<ul><li data-value="89">89% of people expect the owner to reply to reviews.</li></ul>
+<p>80% are likely to use a business that responds to all of its reviews, and 42% are unlikely to use one that ignores them.</p>
+<figcaption>Source: BrightLocal Local Consumer Review Survey, 2026</figcaption>
+</figure>
 
 How you reply matters as much as whether you do. Generic or templated replies put off 50% of people, so don't paste the same "Thanks for the review!" under every one. Mention something from the review itself, like the friendly front desk or the quick cleaning, and thank the person in a sentence that only fits their review.
 
@@ -64,6 +79,15 @@ In practice, that means thanking people for their kind words about the office an
 ## What star rating do new patients expect now?
 
 New patients expect a higher rating than they did a year ago. In BrightLocal's survey, 68% of people only use businesses with four stars or more, up from 55% the year before. 31% want 4.5 stars or more, up from 17%. Only 10% insist on a perfect five stars, so a few mixed reviews won't sink you.
+
+<figure class="chart wp" data-type="ladder" data-kicker="Star ratings" data-title="Most people want four stars or more, and few insist on five">
+<ul>
+<li data-value="68" data-was="55" data-mark="★★★★" data-label="only use businesses with 4 stars or more">68% only use businesses with four stars or more, up from 55%.</li>
+<li data-value="31" data-was="17" data-mark="★★★★½" data-label="want 4.5 stars or more">31% want 4.5 stars or more, up from 17%.</li>
+<li data-value="10" data-mark="★★★★★" data-label="insist on 5 stars">10% insist on a perfect five stars.</li>
+</ul>
+<figcaption>Source: BrightLocal Local Consumer Review Survey, 2026. Tap a bar for the year before.</figcaption>
+</figure>
 
 The way to keep your rating up is the same habit as the steps above. An office that only hears from patients who are upset enough to go looking for the review form sees its rating drift down, so asking every patient gives a rating that reflects what most visits are actually like. Watch your rating each month, read every review under four stars for a pattern, and fix the pattern in the office rather than in the replies.
 
@@ -92,6 +116,17 @@ A good first month might bring three or four new reviews a week. At a dozen new 
 ## What does this mean for you?
 
 A dental office, or any local business, now needs a steady stream of reviews more than a big pile of old ones. 47% of people won't use a business with fewer than 20 reviews, and 74% look for reviews from the last three months. Both numbers point to the same habit: ask every patient, every day, the same way, and reply to every review within a day.
+
+<figure class="chart wp" data-type="compare" data-kicker="What changed in a year" data-title="Patients expect more than they did a year ago" data-now-label="2026" data-was-label="The year before">
+<ul>
+<li data-value="68" data-was="55" data-label="Only use businesses with 4 stars or more">68% only use businesses with four stars or more, up from 55%.</li>
+<li data-value="31" data-was="17" data-label="Want 4.5 stars or more">31% want 4.5 stars or more, up from 17%.</li>
+<li data-value="32" data-was="20" data-label="Look for reviews from the last two weeks">32% look for reviews from the last two weeks, up from 20%.</li>
+<li data-value="28" data-was="16" data-label="Always write a review when asked">28% always write a review when asked, up from 16%.</li>
+<li data-value="19" data-was="6" data-label="Expect a reply the same day">19% expect a reply the same day, up from 6%.</li>
+</ul>
+<figcaption>Source: BrightLocal Local Consumer Review Survey, 2026. Tap a bar to see both years.</figcaption>
+</figure>
 
 That makes the review ask a weekly front-desk habit. It belongs at checkout, right next to booking the next cleaning.
 
