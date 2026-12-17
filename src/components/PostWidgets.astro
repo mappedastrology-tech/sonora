@@ -1,61 +1,124 @@
 ---
 /**
- * Interactive pieces a blog post can use. Posts are plain markdown, so each
- * piece is written as a small block of HTML in the post and this component
- * brings it to life. Without the script every piece still reads: answers are
- * native <details>, the before-and-after shows both pictures, and the
- * calculator shows its inputs and starting answer.
+ * Interactive pieces and charts a blog post can use. Posts are plain markdown,
+ * so each piece is a small block of HTML in the post (no blank lines inside
+ * it) and this component brings it to life. Every piece still reads without
+ * the script. Add class="wp" to any piece to make it wide on desktop, and
+ * "wp band band-navy" (or band-pink, band-cream, band-sky) to put it on a
+ * full-width colored band. A band can carry data-band-title and
+ * data-band-note for a heading above the piece.
  *
- * 1. Tap to reveal
+ * 1. Tap to reveal. Two or three in a row become a row of cards. Start the
+ *    answer with <strong>the number</strong> to show it big.
  *
- *     <details class="reveal">
- *       <summary>How many reviews do you need?</summary>
- *       <p>At least 20, and some from the last three months.</p>
- *     </details>
+ *     <details class="reveal"><summary>How many people expect a reply?</summary><p><strong>89%</strong> expect the owner to reply. Source: BrightLocal, 2026.</p></details>
  *
- * 2. Before and after
+ * 2. Before and after pictures, with a slider:
  *
- *     <figure class="before-after">
+ *     <figure class="before-after wp">
  *       <img src="/images/blog/slug/before.jpg" alt="..." data-label="Before">
  *       <img src="/images/blog/slug/after.jpg" alt="..." data-label="After">
- *       <figcaption>What changed. Source: ...</figcaption>
+ *       <figcaption>What changed.</figcaption>
+ *     </figure>
+ *
+ *    Before and after text, side by side:
+ *
+ *     <figure class="compare wp">
+ *       <div data-label="Before"><p class="bubble">Old text</p><p>Note</p></div>
+ *       <div data-label="After"><p class="bubble">New text</p><p>Note</p></div>
  *     </figure>
  *
  * 3. Calculator. The formula may use + - * / and parentheses, numbers and the
  *    names given by data-var. Format: number, percent, dollars or minutes.
+ *    An input with min and max becomes a slider; data-unit adds % or $.
+ *    data-steps="4" data-step-label="Week" adds a live bar chart that builds
+ *    to the answer; data-per="a week" adds a small line under the answer.
  *
- *     <div class="calc" data-formula="patients * ask / 100 * left / 100 * 4"
- *          data-format="number" data-label="New reviews a month">
+ *     <div class="calc wp" data-formula="patients * ask / 100 * left / 100 * 4" data-format="number"
+ *          data-label="New reviews a month" data-steps="4" data-step-label="Week" data-per="a week">
  *       <p class="calc-title">How many reviews will you get?</p>
- *       <label>Patients a week <input type="number" data-var="patients" value="60"></label>
- *       <label>Percent you ask <input type="number" data-var="ask" value="100"></label>
- *       <label>Percent who leave one <input type="number" data-var="left" value="10"></label>
+ *       <label>Patients a week <input type="number" data-var="patients" value="60" min="5" max="200"></label>
+ *       <label>Percent you ask <input type="number" data-var="ask" value="100" min="0" max="100" data-unit="%"></label>
  *       <p class="calc-note">A starting guess, not a promise.</p>
  *     </div>
+ *
+ * 4-7. Charts. Every number must be one the post states. Each <li> carries
+ *    data-value (and data-was for last year); its text is what a reader sees
+ *    without the script, and data-label is the short name used in the chart.
+ *    data-color: navy, sky, pink, or leave it off for white.
+ *
+ *     <figure class="chart wp" data-type="compare" data-kicker="What changed in a year"
+ *             data-title="Patients expect more than they did a year ago" data-now-label="2026" data-was-label="The year before">
+ *       <ul>
+ *         <li data-value="68" data-was="55" data-label="Only use businesses with 4 stars or more">68% only use businesses with 4 stars or more, up from 55%</li>
+ *       </ul>
+ *       <figcaption>Source: BrightLocal, 2026</figcaption>
+ *     </figure>
+ *
+ *    data-type="rings": two to four <li>, each a percent; data-note adds a
+ *    small line ("up from 20%"). data-sub adds a line under the title.
+ *    data-type="ring": one <li> for the big number, then <p> for the text.
+ *    data-type="ladder": <li> from biggest to smallest; data-mark adds a
+ *    line under each bar (like ★★★★); data-was shows last year on tap.
  */
 import '../styles/post-widgets.css';
 ---
 
+
 <script>
-  /* ---------- Before and after ---------- */
+  const el = (tag: string, cls?: string, text?: string) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  };
+  const num = (v: string | undefined) => (v === undefined || v === '' ? NaN : parseFloat(v));
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Run a callback once an element scrolls into view (at once without IntersectionObserver).
+  const onView = (node: Element, fn: () => void) => {
+    if (reduced || !('IntersectionObserver' in window)) return fn();
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); fn(); }
+    }, { threshold: 0.3 });
+    io.observe(node);
+  };
+
+  /* ---------- Bands: a heading above a banded piece ---------- */
+  document.querySelectorAll<HTMLElement>('.post-body .wp.band[data-band-title]').forEach((box) => {
+    if (box.querySelector(':scope > .band-head')) return;
+    const head = el('div', 'band-head');
+    head.append(el('h3', '', box.dataset.bandTitle));
+    if (box.dataset.bandNote) head.append(el('p', '', box.dataset.bandNote));
+    box.prepend(head);
+  });
+
+  /* ---------- Tap to reveal: runs of two or three become cards ---------- */
+  document.querySelectorAll<HTMLElement>('.post-body details.reveal').forEach((d) => {
+    if (d.parentElement?.classList.contains('reveal-cards')) return;
+    const run: HTMLElement[] = [d];
+    let n = d.nextElementSibling as HTMLElement | null;
+    while (n && n.matches('details.reveal') && run.length < 3) { run.push(n); n = n.nextElementSibling as HTMLElement | null; }
+    if (run.length < 2) return;
+    const row = el('div', 'reveal-cards wp');
+    row.style.setProperty('--n', String(run.length));
+    d.before(row);
+    row.append(...run);
+  });
+
+  /* ---------- Before and after pictures ---------- */
   document.querySelectorAll<HTMLElement>('figure.before-after').forEach((fig) => {
-    const imgs = fig.querySelectorAll('img');
+    const imgs = fig.querySelectorAll(':scope > img');
     if (imgs.length < 2 || fig.querySelector('.ba-stage')) return;
-    const [before, after] = [imgs[0], imgs[1]];
-    const stage = document.createElement('div');
-    stage.className = 'ba-stage';
-    const top = document.createElement('div');
-    top.className = 'ba-top';
+    const [before, after] = [imgs[0] as HTMLImageElement, imgs[1] as HTMLImageElement];
+    const stage = el('div', 'ba-stage');
+    const top = el('div', 'ba-top');
     stage.append(before, top);
     top.append(after);
-    const line = document.createElement('div');
-    line.className = 'ba-line';
+    const line = el('div', 'ba-line');
     stage.append(line);
     for (const [img, side] of [[before, 'left'], [after, 'right']] as const) {
-      const tag = document.createElement('span');
-      tag.className = `ba-tag ba-${side}`;
-      tag.textContent = img.dataset.label || (side === 'left' ? 'Before' : 'After');
-      stage.append(tag);
+      stage.append(el('span', `ba-tag ba-${side}`, img.dataset.label || (side === 'left' ? 'Before' : 'After')));
     }
     const range = document.createElement('input');
     range.type = 'range';
@@ -73,6 +136,16 @@ import '../styles/post-widgets.css';
     set();
     fig.prepend(stage);
     fig.classList.add('ba-ready');
+  });
+
+  /* ---------- Before and after text ---------- */
+  document.querySelectorAll<HTMLElement>('figure.compare').forEach((fig) => {
+    if (fig.querySelector('.compare-in')) return;
+    const panels = Array.from(fig.querySelectorAll<HTMLElement>(':scope > div[data-label]'));
+    if (panels.length < 2) return;
+    const inner = el('div', 'compare-in');
+    fig.prepend(inner);
+    inner.append(...panels);
   });
 
   /* ---------- Calculator ---------- */
@@ -112,25 +185,288 @@ import '../styles/post-widgets.css';
   };
 
   document.querySelectorAll<HTMLElement>('.calc[data-formula]').forEach((box) => {
-    if (box.querySelector('.calc-out')) return;
+    if (box.classList.contains('calc-ready')) return;
     const inputs = Array.from(box.querySelectorAll<HTMLInputElement>('input[data-var]'));
-    const out = document.createElement('p');
-    out.className = 'calc-out';
+    const kind = box.dataset.format || 'number';
+
+    // Inputs with a min and max become sliders that show their value.
+    const shows = new Map<HTMLInputElement, HTMLElement>();
+    inputs.forEach((inp) => {
+      if (inp.max === '' || inp.min === '') return;
+      inp.type = 'range';
+      const label = inp.closest('label');
+      if (!label) return;
+      label.classList.add('has-range');
+      const v = el('b', 'calc-v');
+      inp.before(v);
+      shows.set(inp, v);
+    });
+
+    // Left side: the inputs. Right side: the answer and its chart.
+    const left = el('div', 'calc-in');
+    left.append(...Array.from(box.childNodes));
+    const right = el('div', 'calc-res');
+    const out = el('p', 'calc-out');
     out.setAttribute('aria-live', 'polite');
-    const note = box.querySelector('.calc-note');
-    note ? box.insertBefore(out, note) : box.append(out);
+    right.append(out);
+    const steps = Math.min(12, Math.max(0, parseInt(box.dataset.steps || '0', 10) || 0));
+    let bars: HTMLElement[] = [];
+    if (steps > 1) {
+      const wrap = el('div', 'calc-bars');
+      const labels = el('div', 'calc-bl');
+      for (let s = 1; s <= steps; s++) {
+        const b = el('div');
+        b.append(el('span'));
+        wrap.append(b);
+        bars.push(b);
+        labels.append(el('span', '', `${box.dataset.stepLabel || 'Step'} ${s}`));
+      }
+      wrap.setAttribute('aria-hidden', 'true');
+      right.append(wrap, labels);
+    }
+    box.append(left, right);
+    box.classList.add('calc-ready');
+
     const run = () => {
       const vars: Record<string, number> = {};
-      inputs.forEach((inp) => (vars[inp.dataset.var as string] = parseFloat(inp.value)));
+      inputs.forEach((inp) => {
+        vars[inp.dataset.var as string] = parseFloat(inp.value);
+        const v = shows.get(inp);
+        if (v) {
+          const u = inp.dataset.unit || '';
+          v.textContent = u === '$' ? `$${inp.value}` : `${inp.value}${u}`;
+          const lo = num(inp.min), hi = num(inp.max);
+          inp.style.setProperty('--fill', `${((parseFloat(inp.value) - lo) / (hi - lo)) * 100}%`);
+        }
+      });
       const n = evaluate(box.dataset.formula || '', vars);
       out.innerHTML = '';
-      const label = document.createElement('span');
-      label.textContent = box.dataset.label || 'Result';
-      const value = document.createElement('b');
-      value.textContent = fmt(n, box.dataset.format || 'number');
-      out.append(label, value);
+      out.append(el('span', '', box.dataset.label || 'Result'));
+      const value = el('b', '', fmt(n, kind));
+      out.append(value);
+      if (box.dataset.per && steps > 1 && isFinite(n)) out.append(el('small', '', `about ${fmt(n / steps, kind)} ${box.dataset.per}`));
+      bars.forEach((b, k) => {
+        const part = isFinite(n) && n > 0 ? (n * (k + 1)) / steps : 0;
+        b.style.height = `${isFinite(n) && n > 0 ? ((k + 1) / steps) * 100 : 0}%`;
+        (b.firstChild as HTMLElement).textContent = fmt(part, kind);
+      });
     };
     inputs.forEach((inp) => inp.addEventListener('input', run));
     run();
+  });
+
+  /* ---------- Charts ---------- */
+  type Item = { value: number; was: number; label: string; note?: string; mark?: string };
+  const unitOf = (fig: HTMLElement) => fig.dataset.unit ?? '%';
+  const show = (v: number, u: string) => (u === '$' ? `$${v.toLocaleString('en-US')}` : `${v.toLocaleString('en-US')}${u}`);
+
+  const ringSvg = (pct: number, text: string, track: string, fg: string, ink: string) => {
+    const r = 62;
+    const c = 2 * Math.PI * r;
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 150 150');
+    svg.setAttribute('aria-hidden', 'true');
+    const mk = (attrs: Record<string, string>) => {
+      const e = document.createElementNS(ns, 'circle');
+      Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
+      svg.append(e);
+      return e;
+    };
+    mk({ cx: '75', cy: '75', r: String(r), fill: 'none', stroke: track, 'stroke-width': '14' });
+    const arc = mk({ cx: '75', cy: '75', r: String(r), fill: 'none', stroke: fg, 'stroke-width': '14', 'stroke-linecap': 'round',
+      'stroke-dasharray': `0 ${c}`, transform: 'rotate(-90 75 75)', class: 'ring-arc' });
+    const t = document.createElementNS(ns, 'text');
+    t.setAttribute('x', '75');
+    t.setAttribute('y', '85');
+    t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('font-family', 'Poppins, sans-serif');
+    t.setAttribute('font-weight', '600');
+    t.setAttribute('font-size', text.length > 4 ? '24' : '30');
+    t.setAttribute('fill', ink);
+    t.textContent = text;
+    svg.append(t);
+    const fill = () => arc.setAttribute('stroke-dasharray', `${(c * Math.max(0, Math.min(100, pct))) / 100} ${c}`);
+    return { svg, fill };
+  };
+
+  document.querySelectorAll<HTMLElement>('.post-body figure.chart[data-type]').forEach((fig) => {
+    if (fig.classList.contains('chart-ready')) return;
+    const type = fig.dataset.type;
+    const items: Item[] = Array.from(fig.querySelectorAll<HTMLElement>('li[data-value]')).map((li) => ({
+      value: num(li.dataset.value),
+      was: num(li.dataset.was),
+      label: li.dataset.label || (li.textContent || '').trim(),
+      note: li.dataset.note,
+      mark: li.dataset.mark,
+    })).filter((it) => isFinite(it.value));
+    if (!items.length) return;
+    const u = unitOf(fig);
+    const navy = fig.dataset.color === 'navy';
+    if (fig.dataset.color) fig.classList.add(`chart-${fig.dataset.color}`);
+
+    const inner = el('div', 'chart-in');
+    const head = el('div', 'cc-head');
+    const titles = el('div');
+    if (fig.dataset.kicker) titles.append(el('span', 'wd-kicker', fig.dataset.kicker));
+    if (fig.dataset.title) titles.append(el('p', 'wd-title', fig.dataset.title));
+    if (fig.dataset.sub) titles.append(el('p', 'wd-sub', fig.dataset.sub));
+    head.append(titles);
+    inner.append(head);
+
+    const list = fig.querySelector('ul, ol');
+    const cap = fig.querySelector('figcaption');
+    const extra = Array.from(fig.querySelectorAll(':scope > p'));
+
+    if (type === 'compare') {
+      const pct = u === '%';
+      const max = num(fig.dataset.max) || (pct ? 100 : Math.max(...items.map((i) => Math.max(i.value, isFinite(i.was) ? i.was : 0))) * 1.1);
+      const hasWas = items.some((i) => isFinite(i.was));
+      const nowL = fig.dataset.nowLabel || 'Now';
+      const wasL = fig.dataset.wasLabel || 'Before';
+      const rows: { row: HTMLElement; it: Item; now: HTMLElement; was: HTMLElement; mark: HTMLElement; val: HTMLElement }[] = [];
+      const body = el('div');
+      items.forEach((it) => {
+        const row = el('div', 'cc-row');
+        row.tabIndex = 0;
+        row.append(el('span', 'cc-name', it.label));
+        const track = el('div', 'cc-track');
+        const now = el('div', 'cc-now');
+        const was = el('div', 'cc-was');
+        const mark = el('div', 'cc-mark');
+        const val = el('span', 'cc-val');
+        track.append(now, was);
+        if (isFinite(it.was)) track.append(mark);
+        track.append(val);
+        row.append(track);
+        const old = el('span', 'cc-old');
+        if (isFinite(it.was)) { old.append('was'); old.append(el('b', '', show(it.was, u))); }
+        row.append(old);
+        body.append(row);
+        rows.push({ row, it, now, was, mark, val });
+      });
+      inner.append(body);
+
+      let mode = 'now';
+      const draw = () => {
+        inner.classList.toggle('mode-both', mode === 'both');
+        inner.classList.toggle('mode-was', mode === 'was');
+        rows.forEach(({ it, now, was, mark, val }) => {
+          const a = mode === 'was' && isFinite(it.was) ? it.was : it.value;
+          now.style.width = `${(a / max) * 100}%`;
+          was.style.width = isFinite(it.was) ? `${(it.was / max) * 100}%` : '0';
+          mark.style.left = `${(it.was / max) * 100}%`;
+          const end = mode === 'both' && isFinite(it.was) ? Math.max(it.value, it.was) : a;
+          val.style.left = `${(end / max) * 100}%`;
+          val.textContent = mode === 'both' && isFinite(it.was) ? `${show(it.value, u)} / ${show(it.was, u)}` : show(a, u);
+        });
+      };
+      if (hasWas) {
+        const tog = el('div', 'cc-tog');
+        tog.setAttribute('role', 'group');
+        tog.setAttribute('aria-label', 'Which year to show');
+        const opts: [string, string][] = [['now', nowL], ['was', wasL], ['both', 'Both']];
+        const btns = opts.map(([m, label]) => {
+          const b = el('button', '', label) as HTMLButtonElement;
+          b.type = 'button';
+          b.setAttribute('aria-pressed', String(m === mode));
+          b.addEventListener('click', () => {
+            mode = m;
+            btns.forEach((x, k) => x.setAttribute('aria-pressed', String(opts[k][0] === mode)));
+            draw();
+          });
+          return b;
+        });
+        tog.append(...btns);
+        head.append(tog);
+        const legend = el('div', 'cc-legend');
+        const l1 = el('span'); const i1 = el('i'); i1.style.background = 'var(--rose)'; l1.append(i1, nowL);
+        const l2 = el('span'); const i2 = el('i'); i2.style.cssText = 'background:var(--ink);width:3px'; l2.append(i2, wasL);
+        legend.append(l1, l2);
+        inner.append(legend);
+        // Tap a row for a sentence with both numbers.
+        let tip: HTMLElement | null = null;
+        rows.forEach(({ row, it }) => {
+          if (!isFinite(it.was)) return;
+          const open = () => {
+            tip?.remove();
+            rows.forEach((r) => r.row.classList.remove('on'));
+            row.classList.add('on');
+            tip = el('div', 'cc-tip');
+            const b1 = el('b', '', show(it.value, u));
+            const b2 = el('b', '', show(it.was, u));
+            tip.append(b1, ` in ${nowL}, ${it.value >= it.was ? 'up' : 'down'} from `, b2, ` ${wasL.toLowerCase()}.`);
+            row.append(tip);
+          };
+          row.addEventListener('click', open);
+          row.addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key === 'Enter') open(); });
+        });
+      }
+      onView(fig, draw);
+    }
+
+    if (type === 'rings') {
+      const box = el('div', 'rings');
+      box.style.setProperty('--n', String(Math.min(items.length, 4)));
+      const fills: (() => void)[] = [];
+      items.slice(0, 4).forEach((it) => {
+        const cell = el('div');
+        const { svg, fill } = ringSvg(it.value, show(it.value, u), navy ? '#2A2760' : '#ECE7DE', navy ? '#F3C677' : '#B33F62', navy ? '#FAF7F2' : '#0C0A3E');
+        fills.push(fill);
+        const p = el('p', '', it.label);
+        if (it.note) p.append(el('small', '', it.note));
+        cell.append(svg, p);
+        cell.addEventListener('click', () => { box.querySelectorAll('.on').forEach((x) => x !== cell && x.classList.remove('on')); cell.classList.toggle('on'); });
+        box.append(cell);
+      });
+      inner.append(box);
+      onView(fig, () => fills.forEach((f) => f()));
+    }
+
+    if (type === 'ring') {
+      const it = items[0];
+      const wrap = el('div', 'ring-one');
+      const sky = fig.dataset.color === 'sky';
+      const { svg, fill } = ringSvg(it.value, show(it.value, u), navy ? '#2A2760' : sky ? '#d5e2ef' : '#ECE7DE', navy ? '#F3C677' : '#0C0A3E', navy ? '#FAF7F2' : '#0C0A3E');
+      const text = el('div', 'ro-text');
+      // The ring's own head goes beside the ring.
+      text.append(...Array.from(head.childNodes));
+      head.remove();
+      extra.forEach((p) => text.append(p));
+      wrap.append(svg, text);
+      inner.append(wrap);
+      onView(fig, fill);
+    }
+
+    if (type === 'ladder') {
+      const box = el('div', 'ladder');
+      box.style.setProperty('--n', String(items.length));
+      const max = Math.max(...items.map((i) => i.value));
+      const h = num(fig.dataset.height) || 200;
+      const grows: (() => void)[] = [];
+      items.forEach((it) => {
+        const cell = el('div');
+        cell.append(el('b', '', show(it.value, u)), el('span', '', it.label));
+        const bar = el('i');
+        cell.append(bar);
+        if (it.mark) cell.append(el('em', '', it.mark));
+        if (isFinite(it.was)) {
+          cell.append(el('div', 'ld-was', `${show(it.was, u)} the year before`));
+          cell.tabIndex = 0;
+          cell.addEventListener('click', () => cell.classList.toggle('on'));
+        }
+        grows.push(() => { bar.style.height = `${Math.max(6, (it.value / max) * h)}px`; });
+        box.append(cell);
+      });
+      inner.append(box);
+      onView(fig, () => grows.forEach((g) => g()));
+    }
+
+    if (type !== 'ring') extra.forEach((p) => inner.append(p));
+    if (cap) { const s = el('p', 'wd-src'); s.append(...Array.from(cap.childNodes)); inner.append(s); cap.remove(); }
+    list?.remove();
+    const bh = fig.querySelector(':scope > .band-head');
+    bh ? bh.after(inner) : fig.prepend(inner);
+    fig.classList.add('chart-ready');
   });
 </script>
