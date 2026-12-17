@@ -7,7 +7,7 @@ import Base from '../../layouts/Base.astro';
 import NewsroomNav from '../../components/NewsroomNav.astro';
 import StoryArt from '../../components/StoryArt.astro';
 import NewsDashboard from '../../components/NewsDashboard.astro';
-const variant = (process.env.NEWS_DASH === 'ticker' ? 'ticker' : 'board') as 'board' | 'ticker';
+const variant = (['board', 'ticker'].includes(process.env.NEWS_DASH ?? '') ? process.env.NEWS_DASH : 'mixed') as 'board' | 'ticker' | 'mixed';
 import { ALL_STORIES, CATEGORIES, UPDATED, storiesIn, weekOf, formatDay } from '../../lib/newsroom';
 import { breadcrumbSchema } from '../../lib/schema';
 import { absoluteUrl } from '../../lib/site';
