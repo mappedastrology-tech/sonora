@@ -1,0 +1,164 @@
+---
+/**
+ * The newsroom's dashboard band: the week's ranked stories, the companies
+ * named most in headlines, and each category against last week. Every number
+ * is counted from src/data/newsroom.json at build time.
+ */
+import { ALL_STORIES, CATEGORIES, UPDATED, weekOf, weekBefore, companiesIn, ranked, formatDay } from '../lib/newsroom';
+
+interface Props { variant?: 'board' | 'ticker' }
+const { variant = 'board' } = Astro.props;
+
+const thisWeek = weekOf(UPDATED);
+const lastWeek = weekBefore(thisWeek);
+const recent = ALL_STORIES.filter((s) => s.date >= lastWeek);
+const top = ranked(recent).slice(0, 5);
+const companies = companiesIn(recent).slice(0, 6);
+const maxCo = Math.max(1, ...companies.map((c) => c.count));
+const cats = CATEGORIES.map((c) => {
+  const now = ALL_STORIES.filter((s) => s.category === c.slug && weekOf(s.date) === thisWeek).length;
+  const before = ALL_STORIES.filter((s) => s.category === c.slug && weekOf(s.date) === lastWeek).length;
+  return { ...c, now, change: now - before };
+});
+const viral = ALL_STORIES.filter((s) => s.viral && s.date >= lastWeek).length;
+const catName = (slug: string) => CATEGORIES.find((c) => c.slug === slug)?.name;
+const age = (date: string) => {
+  const days = Math.round((Date.parse(`${UPDATED}T12:00:00Z`) - Date.parse(`${date}T12:00:00Z`)) / 864e5);
+  return days <= 0 ? 'Today' : days === 1 ? '1 day ago' : `${days} days ago`;
+};
+const ext = { target: '_blank', rel: 'noopener' };
+---
+<section class={`dash ${variant}`} aria-label="This week in marketing news">
+  <div class="container">
+    {variant === 'ticker' && (
+      <ul class="tick">
+        {cats.map((c) => (
+          <li>
+            <a href={`/newsroom/${c.slug}`}>
+              <span class="tn">{c.name}</span>
+              <b>{c.now}</b>
+              <span class={c.change > 0 ? 'up' : c.change < 0 ? 'down' : 'flat'}>
+                {c.change > 0 ? `▲ ${c.change}` : c.change < 0 ? `▼ ${Math.abs(c.change)}` : '–'}
+              </span>
+            </a>
+          </li>
+        ))}
+        <li class="vir"><a href="/newsroom/viral"><span class="tn">Going viral</span><b>{viral}</b><span class="flat">in 2 weeks</span></a></li>
+      </ul>
+    )}
+    <div class="grid">
+      <div class="panel rank">
+        <p class="ph">Biggest stories right now</p>
+        <ol>
+          {top.map((s, i) => (
+            <li>
+              <span class="n">{i + 1}</span>
+              <div>
+                <a href={s.url} {...ext}>{s.title}</a>
+                <p class="meta">
+                  {s.viral && <span class="badge">Going viral</span>}
+                  {catName(s.category)} · {s.outlet} · {age(s.date)}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="panel cos">
+        <p class="ph">Companies in the news</p>
+        <ul>
+          {companies.map((c, i) => (
+            <li>
+              <span class="cn">{i + 1}. {c.name}</span>
+              <span class="bar"><i style={`width:${(c.count / maxCo) * 100}%`}></i></span>
+              <b>{c.count}</b>
+            </li>
+          ))}
+        </ul>
+        <p class="note">Headlines naming each company, last two weeks</p>
+      </div>
+      {variant === 'board' && (
+        <div class="panel cats">
+          <p class="ph">This week vs last week</p>
+          <ul>
+            {cats.map((c) => (
+              <li>
+                <a href={`/newsroom/${c.slug}`}>
+                  <span class="cn">{c.name}</span>
+                  <b>{c.now}</b>
+                  <span class={c.change > 0 ? 'up' : c.change < 0 ? 'down' : 'flat'}>
+                    {c.change > 0 ? `▲ ${c.change}` : c.change < 0 ? `▼ ${Math.abs(c.change)}` : '–'}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="vline"><a href="/newsroom/viral"><b>{viral}</b> stories going viral in the last two weeks →</a></p>
+        </div>
+      )}
+    </div>
+    <p class="asof">Updated {formatDay(UPDATED, { weekday: 'long', month: 'long', day: 'numeric' })}</p>
+  </div>
+</section>
+<style>
+  .dash a { color: inherit; text-decoration: none; }
+  .dash { padding: 32px 0 36px; }
+  .board { background: var(--ink); }
+  .ticker { background: var(--paper-raised); border-bottom: 1px solid var(--rule); }
+  .grid { display: grid; gap: 20px; }
+  .board .grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .ticker .grid { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); margin-top: 22px; }
+  .panel { border-radius: 4px; padding: 22px 24px; }
+  .board .panel { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--rule-on-ink); }
+  .ticker .panel { background: var(--paper); border: 1px solid var(--rule); }
+  .ph { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; margin-bottom: 12px; }
+  .board .ph { color: var(--accent); }
+  .ticker .ph { color: var(--ink); }
+  ol, ul { list-style: none; margin: 0; padding: 0; }
+  .rank li { display: grid; grid-template-columns: 34px 1fr; gap: 6px; padding: 10px 0; border-top: 1px solid var(--rule-on-ink); }
+  .ticker .rank li { border-top-color: var(--rule); }
+  .rank li:first-child { border-top: 0; }
+  .rank .n { font-family: var(--font-heading); font-weight: 600; font-size: 1.6rem; line-height: 1; color: var(--accent); }
+  .rank a { font-family: var(--font-heading); font-weight: 600; font-size: 1rem; line-height: 1.3; }
+  .board .rank a, .board .cn, .board b { color: var(--paper); }
+  .ticker .rank a, .ticker .cn, .ticker b { color: var(--ink); }
+  .meta { font-size: 12.5px; margin-top: 5px; }
+  .board .meta, .board .note, .board .asof { color: var(--muted-on-ink); }
+  .ticker .meta, .ticker .note, .ticker .asof { color: var(--muted); }
+  .badge { display: inline-block; background: var(--accent); color: var(--ink); font-weight: 700; font-size: 11px; padding: 2px 7px; border-radius: 2px; margin-right: 8px; }
+  .cos li { display: grid; grid-template-columns: 112px 1fr 24px; align-items: center; gap: 10px; padding: 8px 0; font-size: 14.5px; }
+  .bar { height: 10px; border-radius: 999px; }
+  .board .bar { background: var(--rule-on-ink); }
+  .ticker .bar { background: var(--rule); }
+  .bar i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+  .cos b { text-align: right; }
+  .note { font-size: 12px; margin-top: 10px; }
+  .cats a { display: grid; grid-template-columns: 1fr auto 52px; align-items: baseline; gap: 10px; padding: 11px 0; border-top: 1px solid var(--rule-on-ink); font-size: 15px; }
+  .cats li:first-child a { border-top: 0; }
+  .cats b { font-family: var(--font-heading); font-size: 1.5rem; }
+  .up, .down, .flat { font-size: 13px; font-weight: 700; text-align: right; }
+  .up { color: var(--accent); }
+  .down { color: var(--flame); }
+  .flat { color: var(--muted-on-ink); }
+  .ticker .up { color: var(--ink); }
+  .ticker .down { color: var(--rose); }
+  .ticker .flat { color: var(--muted); }
+  .vline { margin-top: 14px; font-size: 14px; color: var(--accent); font-weight: 600; }
+  .vline b { color: var(--accent); }
+  .tick { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); }
+  .tick li { border-left: 1px solid var(--rule); }
+  .tick li:first-child { border-left: 0; }
+  .tick a { display: grid; grid-template-columns: 1fr auto; padding: 14px 18px; row-gap: 2px; }
+  .tick .tn { grid-column: 1 / 3; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .tick b { font-family: var(--font-heading); font-size: 1.9rem; line-height: 1.1; }
+  .tick .up, .tick .down, .tick .flat { align-self: center; }
+  .tick .vir { background: var(--ink); border-radius: 0 3px 3px 0; }
+  .tick .vir .tn, .tick .vir .flat { color: var(--muted-on-ink); }
+  .tick .vir b { color: var(--accent); }
+  .asof { font-size: 12px; margin-top: 14px; }
+  @media (max-width: 900px) {
+    .board .grid, .ticker .grid { grid-template-columns: 1fr; }
+    .tick { grid-template-columns: repeat(2, 1fr); }
+    .tick li { border-left: 0; border-top: 1px solid var(--rule); }
+  }
+</style>

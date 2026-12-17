@@ -86,3 +86,34 @@ export const weekOf = (date: string) => {
 
 export const formatDay = (date: string, options: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric' }) =>
   new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { ...options, timeZone: 'UTC' });
+
+/** Companies the dashboard counts in story headlines. */
+const WATCHED = ['Google', 'ChatGPT', 'OpenAI', 'YouTube', 'LinkedIn', 'TikTok', 'Meta', 'Instagram', 'Amazon', 'Apple', 'Gemini', 'Claude', 'Perplexity', 'Microsoft', 'Salesforce', 'HubSpot', 'Shopify', 'Reddit', 'Pinterest', 'Uber', 'Dove', 'Target', 'Walmart', 'Canva', 'Adobe'];
+
+/** How many headlines in a set of stories name each watched company. */
+export const companiesIn = (stories: Story[]) =>
+  WATCHED.map((name) => ({
+    name,
+    count: stories.filter((s) => new RegExp(`\\b${name}\\b`).test(s.title)).length,
+  }))
+    .filter((c) => c.count > 0)
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+
+/**
+ * The dashboard's ranking: stories going viral first, then stories Sonora
+ * wrote about, then the newest.
+ */
+export const ranked = (stories: Story[]) =>
+  [...stories].sort(
+    (a, b) =>
+      Number(!!b.viral) - Number(!!a.viral) ||
+      Number(!!b.coveredIn) - Number(!!a.coveredIn) ||
+      b.date.localeCompare(a.date)
+  );
+
+/** Monday of the week before. */
+export const weekBefore = (week: string) => {
+  const d = new Date(`${week}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 7);
+  return d.toISOString().slice(0, 10);
+};
