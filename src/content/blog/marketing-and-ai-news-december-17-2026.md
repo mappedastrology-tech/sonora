@@ -3,6 +3,8 @@ title: "Adding Statistics Barely Helps AI Tools Cite a Page, Plus 5 More Marketi
 description: "Six marketing and AI stories from this week, from a study that retested the popular 2024 AI-visibility tactics to the LinkedIn export change coming on December 20."
 date: 2026-12-17
 author: "Taylor Corbett"
+image: "/images/blog/marketing-and-ai-news-december-17-2026/header.jpg"
+imageAlt: "An open notebook of handwritten customer questions beside a laptop showing a pricing page, on a wooden desk with coffee and sticky notes"
 topic: "AI answers"
 pullQuote: "AI tools pass over pages that don't state the exact fact the question needs, and your keyword reports now show fewer of the questions people ask."
 draft: false
