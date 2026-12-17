@@ -7,6 +7,25 @@ imageAlt: "A shopper's hand reaching for a stack of orange 5-gallon buckets in a
 author: "Taylor Corbett"
 topic: "Positioning"
 pullQuote: "Between Saturday and Monday, the only thing that changed was how many people had seen the bucket work."
+type: "viral"
+dek: "A 54-second demo video showed six things the bucket does that nobody can see on a store shelf."
+numbers:
+  - value: "54 sec"
+    label: "the length of the demo clip that spread on Bluesky"
+  - value: "10,000+"
+    label: "buckets sold on Monday, December 14, across every channel"
+  - value: "~100,000"
+    label: "buckets sold in the first full year, with no paid marketing"
+  - value: "$12"
+    label: "the bucket's usual retail price"
+numbersSource: "Sales figures from Inc. and Racket"
+timeline:
+  - date: "Sept"
+    text: "The demo is filmed at an Ace Hardware convention"
+  - date: "Dec 13"
+    text: "A Bluesky user posts the clip just after 7 p.m. Central"
+  - date: "Dec 14"
+    text: "MultiPail sells out on Amazon"
 draft: false
 ---
 

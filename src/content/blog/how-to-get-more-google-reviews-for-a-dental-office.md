@@ -7,6 +7,15 @@ imageAlt: "A smiling dental receptionist in navy scrubs hands a small card acros
 author: "Taylor Corbett"
 topic: "Search"
 pullQuote: "A dental office, or any local business, now needs a steady stream of reviews more than a big pile of old ones."
+type: "grow"
+stats:
+  - value: "47%"
+    label: "of small businesses have fewer than 20 Google reviews"
+  - value: "74%"
+    label: "of people look for reviews from the last three months"
+  - value: "78%"
+    label: "of people say a business asked them for a review in the past year"
+statsSource: "BrightLocal, 2026"
 draft: false
 ---
 
