@@ -14,13 +14,31 @@ draft: false
 
 Salesforce tracked the shopping of more than 1.5 billion people during Cyber Week this year, from November 24 to 30, and found that AI influenced $77.5 billion of the record $352.4 billion spent online. That is nearly $1 of every $4. Salesforce counts both stores' own AI shopping assistants and outside tools like ChatGPT and Meta's Muse, and it found that one in five shoppers started their Cyber Week shopping with AI.
 
+<figure class="chart wp" data-type="compare" data-unit="$" data-kicker="Cyber Week spending" data-title="AI influenced $77.5 billion of the $352.4 billion spent online">
+<ul>
+<li data-value="352.4" data-label="Spent online, in billions">Shoppers spent a record $352.4 billion online during Cyber Week.</li>
+<li data-value="77.5" data-label="Influenced by AI, in billions">AI influenced $77.5 billion of that online spending.</li>
+</ul>
+<figcaption>Source: Salesforce, Cyber Week</figcaption>
+</figure>
+
 The rest of the Salesforce numbers point the same way. Shoppers who used AI spent 27% more. Brands with their own AI shopping assistant grew sales 69% faster than brands without one. Traffic to brand websites from AI search engines, personal agents and AI-powered social feeds grew 93% over the five days, and non-human visitors made up nearly one-third of all brand website visits.
+
+<details class="reveal"><summary>How much more did shoppers who used AI spend?</summary><p><strong>27%</strong> is how much more shoppers who used AI spent. Source: Salesforce.</p></details>
+<details class="reveal"><summary>How much faster did brands with their own AI shopping assistant grow sales?</summary><p><strong>69%</strong> is how much faster brands with their own AI shopping assistant grew sales than brands without one. Source: Salesforce.</p></details>
+<details class="reveal"><summary>How much did traffic to brand websites from AI tools grow over the five days?</summary><p><strong>93%</strong> is how much traffic to brand websites from AI search engines, personal agents and AI-powered social feeds grew. Source: Salesforce.</p></details>
 
 ![A woman shopping on her phone at a kitchen table beside a laptop and wrapped holiday gifts](/images/blog/ai-mentions/shopping-online.jpg)
 
 Two other findings in the same [Retail Dive roundup](https://www.retaildive.com/news/ai-influenced-spending-cyber-week-holiday-retail/876674/) say more about what changed when you read them side by side.
 
 Adobe found that shoppers who used AI on Cyber Monday were 67% more likely to add items to their carts. Blue Yonder found that 46% of people who bought something on an AI recommendation in the past year returned an item.
+
+<figure class="chart wp band band-navy" data-type="ring" data-color="navy" data-kicker="Returns" data-title="46% of people who bought on an AI recommendation returned an item">
+<ul><li data-value="46">46% of people who bought something on an AI recommendation in the past year returned an item.</li></ul>
+<p>Adobe found that shoppers who used AI on Cyber Monday were 67% more likely to add items to their carts.</p>
+<figcaption>Source: Blue Yonder and Adobe, via Retail Dive</figcaption>
+</figure>
 
 ## What do those two numbers mean together?
 

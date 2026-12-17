@@ -55,6 +55,15 @@ Gargan's [Ahrefs estimates](https://www.simplitas.com/blog/fortinet-loses-brand-
 
 Ray's numbers, also from Ahrefs and [summarized by Search Engine Roundtable](https://www.seroundtable.com/billion-dollar-google-penalty-42701.html), were similar. She estimated organic traffic was down about 53% in roughly a week. She also found that the glossary section had been bringing in close to half of the site's organic traffic, and that it was down about 60%. She also saw citations of the site in Google's AI Mode fall about 21%, while ChatGPT citations hadn't moved yet.
 
+<figure class="chart wp" data-type="rings" data-kicker="Traffic and citations" data-title="Lily Ray's estimates of what fell" data-sub="How much each one dropped">
+<ul>
+<li data-value="53" data-label="organic traffic, in roughly a week">Ray estimated organic traffic was down about 53% in roughly a week.</li>
+<li data-value="60" data-label="glossary traffic">The glossary section, which had brought in close to half of the site's organic traffic, was down about 60%.</li>
+<li data-value="21" data-label="citations in Google's AI Mode">Citations of the site in Google's AI Mode fell about 21%.</li>
+</ul>
+<figcaption>Source: Lily Ray of Amsive, as summarized by Search Engine Roundtable. Traffic figures are Ahrefs estimates.</figcaption>
+</figure>
+
 These are tool estimates, not Fortinet's own analytics. As [PPC Land points out](https://ppc.land/fortinet-loses-an-estimated-48-of-its-google-traffic-in-nine-days/), people searching "fortinet" still landed on a Fortinet page, so the real loss of visitors was probably smaller.
 
 ## What were the "best of" lists?
@@ -66,6 +75,9 @@ Gargan found five "best of" lists on fortinet.com that put Fortinet in first pla
 [PPC Land](https://ppc.land/fortinet-loses-an-estimated-48-of-its-google-traffic-in-nine-days/) pointed out that the SASE list itself reported that Gartner had placed Fortinet as a Challenger and two rivals as Leaders in its 2026 Magic Quadrant, and still ranked Fortinet first.
 
 The lists appear to come from a plan to win AI citations. LeadWalnut, an SEO agency that has worked with Fortinet, published a [case study](https://www.leadwalnut.com/blog/fortinet-geo-optimization-case-study) that found Fortinet had a 0.6% share of AI citations in cloud security. One of its recommendations was a section titled "Develop Fortinet-Owned Listicle Content." The same case study attributed 78.9% of citations in the category to earned media, meaning coverage on other people's sites.
+
+<details class="reveal"><summary>What share of AI citations in cloud security did Fortinet have?</summary><p><strong>0.6%</strong> was Fortinet's share of AI citations in cloud security in LeadWalnut's case study. Source: LeadWalnut.</p></details>
+<details class="reveal"><summary>How many of the category's AI citations came from earned media?</summary><p><strong>78.9%</strong> of citations in the category came from earned media, meaning coverage on other people's sites. Source: LeadWalnut.</p></details>
 
 Here's the number I keep coming back to. According to Gargan's Ahrefs data, the five lists together earned about 408 visits a month before the drop. That's less than 0.02% of the site's 2.24 million.
 
@@ -105,6 +117,14 @@ This takes about twenty minutes with any keyword tool. Say you sell project mana
 2. **Estimate your share.** A new page from a vendor rarely takes the top spot for a "best" query, because those results are usually held by review sites and publishers. If you land in the lower half of page one and assume one searcher in twenty clicks, that's about 75 visits a month.
 3. **Estimate the business value.** If 1% of those visitors become leads, that's less than one lead a month.
 4. **Compare it with what you'd risk.** Pull up what your homepage, product pages and pricing page earn from Google. Fortinet's five lists earned about 408 visits a month together, while its homepage alone earned an estimated 64,000.
+
+<figure class="chart wp band band-navy" data-type="ladder" data-unit="" data-kicker="Estimated visits a month" data-title="Fortinet's homepage earned far more than its five lists together">
+<ul>
+<li data-value="64000" data-label="the homepage alone">Fortinet's homepage alone earned an estimated 64,000 visits a month.</li>
+<li data-value="408" data-label="the five best-of lists together">Fortinet's five best-of lists earned about 408 visits a month together.</li>
+</ul>
+<figcaption>Source: Richard Gargan of Simplitas, using Ahrefs estimates</figcaption>
+</figure>
 
 When the numbers come out like this, I'd write an honest comparison page instead, one that names your competitors and says which buyers each suits best. It can earn links and trust, and it fits Google's review guidance.
 

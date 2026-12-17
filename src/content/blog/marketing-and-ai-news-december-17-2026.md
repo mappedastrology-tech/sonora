@@ -24,6 +24,9 @@ In 949 cases where two pages were retrieved for the same question and only one w
 
 So the team built a system that finds why each page wasn't cited and makes a small, targeted fix, usually adding a missing fact or moving the answer up the page. The repairs changed about 5% of each page. In their lab setup citations rose by about 23 points, and in the outside tests the gain was smaller but still real, including about 9 points on live ChatGPT search. [Search Engine Journal's write-up](https://www.searchenginejournal.com/the-top-geo-tactics-from-2024-stopped-working-keyword-stuffing-now-beats-them/600423/) walks through every number.
 
+<details class="reveal"><summary>How much of each page did the repairs change?</summary><p><strong>About 5%</strong> of each page changed. The usual fix was adding a missing fact or moving the answer up the page. Source: Diagnosing and Repairing Citation Failures in Generative Engine Optimization.</p></details>
+<details class="reveal"><summary>How much did the repairs raise citations on live ChatGPT search?</summary><p><strong>About 9 points</strong> on live ChatGPT search. In the lab setup, citations rose by about 23 points. Source: Diagnosing and Repairing Citation Failures in Generative Engine Optimization.</p></details>
+
 **Why it matters:** if your AI-visibility work has been mostly about tone and adding stats, it is probably not moving citations. The work that moved them was mechanical: making the page readable to a machine and making sure it states the answer someone is actually asking for.
 
 ## 2. What happens when someone clicks the chat button on a ChatGPT ad?
@@ -60,6 +63,16 @@ Here is what they found, according to [Marketing Dive](https://www.marketingdive
 - 39% report losing search query data, the largest loss of any signal. Only 19% report a drop in conversion data.
 - 63% say signals like time on site and pages viewed are becoming less reliable.
 - Paid search (56%) and organic search (54%) were ranked the channels most exposed to tracking losses.
+
+<figure class="chart wp band band-navy" data-type="rings" data-color="navy" data-kicker="IAB survey" data-title="What advertisers say AI chat is doing to their tracking" data-sub="Share of 350 measurement decision makers who…">
+<ul>
+<li data-value="78" data-label="report disruption to path-to-purchase tracking">78% report at least some disruption to tracking the path to purchase.</li>
+<li data-value="63" data-label="say time on site and pages viewed are less reliable">63% say signals like time on site and pages viewed are becoming less reliable.</li>
+<li data-value="39" data-label="report losing search query data">39% report losing search query data, the largest loss of any signal.</li>
+<li data-value="19" data-label="report a drop in conversion data">19% report a drop in conversion data.</li>
+</ul>
+<figcaption>Source: IAB and Advertiser Perceptions, AI Impact on Attribution Study, 2026</figcaption>
+</figure>
 
 These are people's own reports, not measured traffic, and [Search Engine Journal points out](https://www.searchenginejournal.com/39-of-advertisers-are-losing-search-query-data-45-are-gaining-it-iab-finds/599927/) that the full report also shows 45% of advertisers say they are tracking more search query data.
 

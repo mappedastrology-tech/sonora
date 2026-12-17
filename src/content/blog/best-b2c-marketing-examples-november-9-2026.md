@@ -32,6 +32,10 @@ The reaction in the UK press was brutal. The Independent's Katie Rosseinsky call
 
 Then come the test results, [collected by DesignRush](https://news.designrush.com/john-lewis-saatchi-2026-christmas-ad-backlash). The ad scored 5.6 stars on System1, whose scale tops out at 5.9, making it John Lewis' strongest Christmas ad since 2019. Only 15% of tested viewers recalled the children as rude. The picture isn't perfectly rosy: Kantar's head of creative excellence said it "lacks the emotive punch of previous years," and in OnePulse's polling 36% said it made them more likely to shop at John Lewis while 58% said it made no difference.
 
+<details class="reveal"><summary>What did the ad score on System1, whose scale tops out at 5.9?</summary><p><strong>5.6 stars</strong> was the ad's score, the strongest for a John Lewis Christmas ad since 2019. Source: System1, collected by DesignRush.</p></details>
+<details class="reveal"><summary>How many tested viewers recalled the children as rude?</summary><p><strong>15%</strong> of tested viewers recalled the children as rude. Source: test results collected by DesignRush.</p></details>
+<details class="reveal"><summary>How many people said the ad made them more likely to shop at John Lewis?</summary><p><strong>36%</strong> said it made them more likely to shop at John Lewis, and 58% said it made no difference. Source: OnePulse, collected by DesignRush.</p></details>
+
 **What to steal:** before you call a campaign a failure, compare the comment section with a sample of people who didn't choose to comment.
 
 ## Nike turned last year's punchline into this year's ad
@@ -49,6 +53,14 @@ This year the Times' advertising team pitched the literal version. The paper has
 ![The Butterball Buddy, a blue handheld gadget displaying a chore on its screen](/images/blog/b2c-nov-9/butterball.jpg)
 
 According to Butterball's 2026 Togetherness Report, 85% of Thanksgiving hosts would prefer guests offer to help, and only 38% actually ask. The [Butterball Buddy](https://www.dexerto.com/food/butterball-unveils-free-thanksgiving-gadget-that-makes-guests-do-chores-3423983/) closes that gap. Guests pass the free, turkey-shaped gadget around the room until it chimes and vibrates, and whoever is holding it gets a task. Limited batches drop on November 2, 9 and 16.
+
+<figure class="chart wp band band-navy" data-type="rings" data-color="navy" data-kicker="Thanksgiving hosts" data-title="Hosts want more help than they ask for">
+<ul>
+<li data-value="85" data-label="would prefer guests offer to help">85% of Thanksgiving hosts would prefer guests offer to help.</li>
+<li data-value="38" data-label="actually ask for help">Only 38% of hosts actually ask.</li>
+</ul>
+<figcaption>Source: Butterball 2026 Togetherness Report</figcaption>
+</figure>
 
 **What to steal:** look for the awkward moment around your product. Butterball's turkey has nothing to do with who clears the table, and that social problem is what earned the coverage.
 

@@ -254,7 +254,7 @@
 /* 5 and 6. Rings */
 .post-body .rings { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 16px; margin-top: 22px; }
 .post-body .rings > div { text-align: center; cursor: pointer; }
-.post-body .rings svg { width: 100%; max-width: 160px; height: auto; transition: transform 0.2s ease; }
+.post-body .rings svg { display: block; margin: 0 auto; width: 100%; max-width: 160px; height: auto; transition: transform 0.2s ease; }
 .post-body .rings > div.on svg { transform: scale(1.08); }
 .post-body .rings p { margin: 8px 0 0; font-size: 0.88rem; line-height: 1.4; }
 .post-body .chart-navy .rings p { color: #e9e7f5; }
@@ -285,3 +285,8 @@
 @media (prefers-reduced-motion: reduce) {
   .post-body .ring-arc, .post-body .ladder i, .post-body .cc-now, .post-body .cc-was, .post-body .cc-mark, .post-body .cc-val, .post-body .calc-bars div { transition: none; }
 }
+
+/* AI news and Viral pages have a side column, so a band becomes a colored
+   panel instead of running the full width of the page. */
+.tp-ai-news .post-body .wp.band,
+.tp-viral .post-body .wp.band { box-shadow: none; clip-path: none; padding: 24px; border-radius: 18px; }

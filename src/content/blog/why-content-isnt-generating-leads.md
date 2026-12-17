@@ -44,7 +44,21 @@ Lean teams spend around 90% of their effort creating content and 10% distributin
 
 Publishing to your own blog and waiting is not a distribution strategy, and it's become a worse one. In early 2026, 68% of US Google searches ended without a single click, and only about 231 of every 1,000 reach the open web at all. You can rank first and receive nothing.
 
+<figure class="chart wp" data-type="ring" data-color="sky" data-kicker="Zero-click searches" data-title="68% of US Google searches ended without a single click">
+<ul><li data-value="68">68% of US Google searches ended without a single click in early 2026.</li></ul>
+<p>Only about 231 of every 1,000 searches reach the open web at all.</p>
+<figcaption>Source: SparkToro, June 2026</figcaption>
+</figure>
+
 Meanwhile, when AI systems answer a question, the sources they cite are mostly not the vendor's own site. Across more than 25 million cited links from ChatGPT, Claude, and Gemini, 84% of citations came from earned media — journalism, research, third-party coverage, and substantial corporate content elsewhere. Paid and advertorial content accounted for 0.3%.
+
+<figure class="chart wp band band-navy" data-type="rings" data-color="navy" data-kicker="Where AI citations come from" data-title="Most AI citations come from earned media" data-sub="Share of citations across more than 25 million cited links from ChatGPT, Claude and Gemini">
+<ul>
+<li data-value="84" data-label="earned media">84% of citations came from earned media.</li>
+<li data-value="0.3" data-label="paid and advertorial content">Paid and advertorial content accounted for 0.3% of citations.</li>
+</ul>
+<figcaption>Source: Muck Rack, May 2026</figcaption>
+</figure>
 
 That means three layers have to work at once:
 

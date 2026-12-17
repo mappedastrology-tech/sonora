@@ -18,6 +18,12 @@ The Red Bus Shop is a family-run souvenir shop on Clink Street, near Borough Mar
 
 For most of that time, the hat barely moved. Tiggy Balfour, who works in the shop, [told the London Standard](https://www.standard.co.uk/lifestyle/london-life/union-jack-beanies-london-trend-b1308014.html) that they wouldn't usually sell one a day. Now they sell several a day, and it is the shop's best-selling product. Videos of the hat started circulating on TikTok in early November, and the first wave of buyers were Gen Z and Gen Alpha tourists who had seen it there. "Especially if we had school groups in, honestly, the whole school group, like 30 people, would buy one," she said.
 
+<figure class="compare wp">
+<div data-label="Before"><p class="bubble">The shop wouldn't usually sell one beanie a day.</p><p>The hat had been on the shelf for more than 20 years.</p></div>
+<div data-label="After"><p class="bubble">The shop sells several a day, and the beanie is its best-selling product.</p><p>Videos of the hat started circulating on TikTok in early November.</p></div>
+<figcaption>Source: Tiggy Balfour of the Red Bus Shop, speaking to the London Standard</figcaption>
+</figure>
+
 The hat costs £9.99, and the shop has kept that price even as [other sellers charge as much as £25](https://www.mylondon.news/whats-on/whats-on-news/i-sell-union-jack-beanies-35037075) online. By December, [Metro](https://metro.co.uk/2026/12/07/everyone-london-wearing-a-union-jack-beanie-29838178) and [CNN](https://www.cnn.com/2026/12/13/style/union-jack-beanie-london-trend) were reporting the hat all over central London, worn by locals as well as visitors. Tourists CNN spoke to said they had seen it on TikTok and Instagram and wanted to look like Londoners.
 
 What I like about this story is that the hat, the price and the shelf all stayed the same while other people started showing it off and a new group of buyers decided it meant something. For a startup, that is a useful reminder that the product you already have may have a market you haven't found yet, and the people who find it first will usually tell you where it is.
@@ -29,6 +35,9 @@ Dove is Unilever's personal care brand, and its new Intensive Repair 10-in-1 Ser
 The campaign, called r/eal Reviews, [launched in early February](https://www.prnewswire.com/news-releases/dove-hands-the-mic-to-consumers-with-the-real-reviews-campaign--testing-its-most-awarded-hair-mask-and-publishing-unfiltered-unscripted-reviews-302680171.html) with a pop-up at New York's Flatiron Plaza, then ran the reviews on billboards across the city and on social media. Most of the reviews were glowing, and a few were harsh. One reviewer [wrote that the smell was "like an old lady, wearing too much intense perfume"](https://www.dove.com/us/en/campaigns/products/reddit-said-it/the-first-50.html), and another said it smelled like expired hotel shampoo. Both made the campaign.
 
 Unilever says the campaign drove more than 1 billion impressions and hour-long queues at the Manhattan pop-up. It went on to [win six Cannes Lions](https://www.madfestlondon.com/amplified/articles/dove-reddit-reviews-cannes-lions). The reason it is back in the news this week is that Reddit itself is still pointing to it. In a [December 9 interview with Creative Bloq](https://www.creativebloq.com/features/people-need-people-more-than-ever-how-reddits-enduring-brand-is-shaped-by-community), Matt Gerrard, Reddit's head of international creative strategy, called Dove "the best example to learn from," saying it drove over a billion impressions and product category growth.
+
+<details class="reveal"><summary>How many impressions did Dove's r/eal Reviews campaign drive?</summary><p><strong>More than 1 billion</strong> impressions came from the campaign, according to Unilever.</p></details>
+<details class="reveal"><summary>How many Cannes Lions did the campaign win?</summary><p><strong>Six</strong> Cannes Lions went to Dove's r/eal Reviews campaign.</p></details>
 
 The lesson for B2B is direct. Your buyers already read Reddit, G2 and peer Slack groups before they talk to you, because they trust other buyers more than your website. Showing a few honest criticisms next to the praise makes the praise easier to believe.
 
@@ -55,6 +64,10 @@ The point of telling it in three parts is that people come back. A single ad get
 Twix, the Mars chocolate bar that comes in pairs, has built its global brand platform around the line "Two Is More Than One." This December, Twix UK applied it to people born at Christmas, who often get one combined present instead of separate birthday and Christmas gifts.
 
 Twix-commissioned research estimates those people miss out on £64.38 a year, the average spend on a birthday present, which adds up to £1,931.40 by age 30. So the brand launched the [Twix Christmas Compensation Scheme](https://www.twix.com/uk/christmas_compensation), fronted by former One Direction singer Louis Tomlinson, who was born on Christmas Eve. Adults born on December 24, 25 or 26 could apply until December 16 for one of 300 birthday gift packs, each with £64.38 inside, Twix bars, birthday extras and a card from Tomlinson. Every eligible entrant also went into a [draw for £1,931.40](https://www.famouscampaigns.com/2026/12/twix-launch-campaign-to-compensate-people-born-at-christmas/), the total for 30 years of missed presents.
+
+<details class="reveal"><summary>How much does Twix's research say people born at Christmas miss out on each year?</summary><p><strong>£64.38</strong> is the yearly estimate, which is the average spend on a birthday present. Source: Twix-commissioned research.</p></details>
+<details class="reveal"><summary>How much does that add up to by age 30?</summary><p><strong>£1,931.40</strong> is the total by age 30, and one eligible entrant could win that amount in a draw. Source: Twix-commissioned research.</p></details>
+<details class="reveal"><summary>How many birthday gift packs did Twix offer?</summary><p><strong>300</strong> birthday gift packs were on offer, each with £64.38 inside. Source: Twix.</p></details>
 
 The campaign, created by adam&eve\TBWA, works because it takes a small complaint that thousands of people born at Christmas already have and puts an exact number on it. The precise figure makes it feel real and gives the press something to repeat. If your buyers have a shared frustration in your category, naming it plainly and pricing what it costs them is often a stronger opener than describing your features.
 
