@@ -1,0 +1,136 @@
+---
+/**
+ * Interactive pieces a blog post can use. Posts are plain markdown, so each
+ * piece is written as a small block of HTML in the post and this component
+ * brings it to life. Without the script every piece still reads: answers are
+ * native <details>, the before-and-after shows both pictures, and the
+ * calculator shows its inputs and starting answer.
+ *
+ * 1. Tap to reveal
+ *
+ *     <details class="reveal">
+ *       <summary>How many reviews do you need?</summary>
+ *       <p>At least 20, and some from the last three months.</p>
+ *     </details>
+ *
+ * 2. Before and after
+ *
+ *     <figure class="before-after">
+ *       <img src="/images/blog/slug/before.jpg" alt="..." data-label="Before">
+ *       <img src="/images/blog/slug/after.jpg" alt="..." data-label="After">
+ *       <figcaption>What changed. Source: ...</figcaption>
+ *     </figure>
+ *
+ * 3. Calculator. The formula may use + - * / and parentheses, numbers and the
+ *    names given by data-var. Format: number, percent, dollars or minutes.
+ *
+ *     <div class="calc" data-formula="patients * ask / 100 * left / 100 * 4"
+ *          data-format="number" data-label="New reviews a month">
+ *       <p class="calc-title">How many reviews will you get?</p>
+ *       <label>Patients a week <input type="number" data-var="patients" value="60"></label>
+ *       <label>Percent you ask <input type="number" data-var="ask" value="100"></label>
+ *       <label>Percent who leave one <input type="number" data-var="left" value="10"></label>
+ *       <p class="calc-note">A starting guess, not a promise.</p>
+ *     </div>
+ */
+import '../styles/post-widgets.css';
+---
+
+<script>
+  /* ---------- Before and after ---------- */
+  document.querySelectorAll<HTMLElement>('figure.before-after').forEach((fig) => {
+    const imgs = fig.querySelectorAll('img');
+    if (imgs.length < 2 || fig.querySelector('.ba-stage')) return;
+    const [before, after] = [imgs[0], imgs[1]];
+    const stage = document.createElement('div');
+    stage.className = 'ba-stage';
+    const top = document.createElement('div');
+    top.className = 'ba-top';
+    stage.append(before, top);
+    top.append(after);
+    const line = document.createElement('div');
+    line.className = 'ba-line';
+    stage.append(line);
+    for (const [img, side] of [[before, 'left'], [after, 'right']] as const) {
+      const tag = document.createElement('span');
+      tag.className = `ba-tag ba-${side}`;
+      tag.textContent = img.dataset.label || (side === 'left' ? 'Before' : 'After');
+      stage.append(tag);
+    }
+    const range = document.createElement('input');
+    range.type = 'range';
+    range.min = '0';
+    range.max = '100';
+    range.value = '50';
+    range.className = 'ba-range';
+    range.setAttribute('aria-label', 'Drag to compare before and after');
+    stage.append(range);
+    const set = () => {
+      top.style.clipPath = `inset(0 0 0 ${range.value}%)`;
+      line.style.left = `${range.value}%`;
+    };
+    range.addEventListener('input', set);
+    set();
+    fig.prepend(stage);
+    fig.classList.add('ba-ready');
+  });
+
+  /* ---------- Calculator ---------- */
+  // A tiny arithmetic parser, so a post's formula never runs as code.
+  function evaluate(expr: string, vars: Record<string, number>): number {
+    const tokens = expr.match(/\d+(\.\d+)?|[A-Za-z_]\w*|[()+\-*/]/g) || [];
+    let i = 0;
+    const peek = () => tokens[i];
+    const next = () => tokens[i++];
+    const factor = (): number => {
+      const t = next();
+      if (t === '(') { const v = sum(); next(); return v; }
+      if (t === '-') return -factor();
+      if (t === undefined) return NaN;
+      if (/^\d/.test(t)) return parseFloat(t);
+      return t in vars ? vars[t] : NaN;
+    };
+    const product = (): number => {
+      let v = factor();
+      while (peek() === '*' || peek() === '/') v = next() === '*' ? v * factor() : v / factor();
+      return v;
+    };
+    const sum = (): number => {
+      let v = product();
+      while (peek() === '+' || peek() === '-') v = next() === '+' ? v + product() : v - product();
+      return v;
+    };
+    return sum();
+  }
+
+  const fmt = (n: number, kind: string) => {
+    if (!isFinite(n)) return '—';
+    if (kind === 'percent') return `${Math.round(n)}%`;
+    if (kind === 'dollars') return `$${Math.round(n).toLocaleString('en-US')}`;
+    if (kind === 'minutes') return `${Math.round(n)} min`;
+    return Math.round(n).toLocaleString('en-US');
+  };
+
+  document.querySelectorAll<HTMLElement>('.calc[data-formula]').forEach((box) => {
+    if (box.querySelector('.calc-out')) return;
+    const inputs = Array.from(box.querySelectorAll<HTMLInputElement>('input[data-var]'));
+    const out = document.createElement('p');
+    out.className = 'calc-out';
+    out.setAttribute('aria-live', 'polite');
+    const note = box.querySelector('.calc-note');
+    note ? box.insertBefore(out, note) : box.append(out);
+    const run = () => {
+      const vars: Record<string, number> = {};
+      inputs.forEach((inp) => (vars[inp.dataset.var as string] = parseFloat(inp.value)));
+      const n = evaluate(box.dataset.formula || '', vars);
+      out.innerHTML = '';
+      const label = document.createElement('span');
+      label.textContent = box.dataset.label || 'Result';
+      const value = document.createElement('b');
+      value.textContent = fmt(n, box.dataset.format || 'number');
+      out.append(label, value);
+    };
+    inputs.forEach((inp) => inp.addEventListener('input', run));
+    run();
+  });
+</script>

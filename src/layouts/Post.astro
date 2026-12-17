@@ -6,6 +6,7 @@
 import Base from './Base.astro';
 import AuthorBlock from '../components/AuthorBlock.astro';
 import CTABlock from '../components/CTABlock.astro';
+import PostWidgets from '../components/PostWidgets.astro';
 import PostCard from '../components/PostCard.astro';
 import { formatDate } from '../lib/format';
 import type { Post } from '../lib/posts';
@@ -89,6 +90,7 @@ const { title, description, date, image, imageAlt } = post.data;
     )
   }
 
+  <PostWidgets />
   <CTABlock />
 </Base>
 
