@@ -26,6 +26,15 @@ The site-wide number hides the interesting part. On the 49 B2B software sites in
 - Product and service pages got 1.13 times their regular click rate.
 - Comparison pages got about the same rate in both places.
 
+<figure class="chart wp band band-navy" data-type="ladder" data-unit="×" data-kicker="49 B2B software sites" data-title="How each page type's AI click rate compares with its regular click rate">
+<ul>
+<li data-value="1.24" data-label="blog and guide pages">Blog and guide pages got 1.24 times their regular click rate from AI answers.</li>
+<li data-value="1.13" data-label="product and service pages">Product and service pages got 1.13 times their regular click rate.</li>
+<li data-value="0.06" data-label="homepages">Homepages got only 0.06 times their regular click rate from AI answers.</li>
+</ul>
+<figcaption>Source: Siege Media's study of Search Console data from 143 sites, December 2026</figcaption>
+</figure>
+
 [Search Engine Journal reached the same conclusion](https://www.searchenginejournal.com/google-ai-ctr-vs-regular-ctr-by-page-type/600413/): compare AI and regular click rates page type by page type before you report a site-wide AI number.
 
 **Why it matters:** for a B2B team, the AI click rate that matters is the one on the pages that do the selling, not the site-wide average. Siege Media's own reading is that when a page type sits well below its industry's median, the pages are being cited without giving searchers a reason to click.
@@ -45,6 +54,12 @@ AI Mode is Google's chat-style search, and an AI Overview is the AI summary at t
 <p><img src="/images/blog/marketing-and-ai-news-december-11-2026/aimode.jpg" alt="A woman on her couch asking a question on her phone" width="1200" height="800" loading="lazy"></p>
 
 The more useful finding is how people get there. In January, about 25% of AI Mode use started from the question box inside an AI Overview. By October, an estimated 56% did. People are also staying longer: the average session grew from 3.3 prompts to 8.1, and AI Mode reached 6.8% of Google searches in the dataset, according to [PPC Land's summary of the research](https://ppc.land/google-ai-mode-use-climbs-478-as-ai-overviews-funnel-users-in-nectiv-finds/).
+
+<figure class="chart wp" data-type="ring" data-color="sky" data-kicker="How people get into AI Mode" data-title="By October, an estimated 56% of AI Mode use started inside an AI Overview">
+<ul><li data-value="56">By October, an estimated 56% of AI Mode use started from the question box inside an AI Overview.</li></ul>
+<p>In January, about 25% did. The average session also grew from 3.3 prompts to 8.1.</p>
+<figcaption>Source: Nectiv's analysis of Similarweb data, as summarized by PPC Land</figcaption>
+</figure>
 
 **Why it matters:** AI Mode is growing mostly because Google sends people into it from a summary they were already reading. A follow-up question in AI Mode is a conversation your buyer is having with Google about your category, and your pages are what Google can cite in it.
 
@@ -79,6 +94,9 @@ GPTBot is the crawler OpenAI uses to collect training data, and sites can block 
 <p><img src="/images/blog/marketing-and-ai-news-december-11-2026/gptbot.jpg" alt="A web developer checking website settings and code on two monitors at dusk" width="1200" height="800" loading="lazy"></p>
 
 Two more findings stood out to me. Only 2.2% of B2B software companies block ChatGPT's training bots, far fewer than publishers. And about 36% of the sites that block it used Cloudflare's managed robots.txt, which blocked AI training bots by default, so many of those blocks may never have been a deliberate choice. Indig is careful to say that some of the gap may come from which kinds of sites choose to block, not from the block itself.
+
+<details class="reveal"><summary>What share of B2B software companies block ChatGPT's training bots?</summary><p><strong>2.2%</strong> of B2B software companies block them, far fewer than publishers. Source: Kevin Indig and AirOps.</p></details>
+<details class="reveal"><summary>How many of the sites that block GPTBot used Cloudflare's managed robots.txt?</summary><p><strong>About 36%</strong> of them did, and it blocked AI training bots by default. Source: Kevin Indig and AirOps.</p></details>
 
 **Why it matters:** most B2B software companies want ChatGPT to know who they are and what they sell. If your site blocks GPTBot, find out whether someone decided that on purpose, or whether it came with a default setting nobody looked at.
 

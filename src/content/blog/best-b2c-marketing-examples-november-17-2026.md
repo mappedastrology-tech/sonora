@@ -84,6 +84,12 @@ For Star Wars' 50th anniversary, Lego turned the 1977 movie poster into [a $299 
 
 Saucony put most of its marketing money into London races, a store and run clubs, [according to its EMEA vice president](https://fashionunited.uk/news/business/targeted-turnaround-sauconys-emea-vp-on-leveraging-heritage-for-modern-growth/2026052188157), and it is bringing the plan to the US next year.
 
+<figure class="chart wp" data-type="ring" data-color="sky" data-kicker="Saucony" data-title="Saucony bet 70% of its budget on one city">
+<ul><li data-value="70">Saucony bet 70% of its budget on one city.</li></ul>
+<p>The money went into London races, a store and run clubs, and Saucony is bringing the plan to the US next year.</p>
+<figcaption>Source: Saucony's EMEA vice president, speaking to FashionUnited</figcaption>
+</figure>
+
 **Steal this:** win one city before you chase a country. A budget spread across everywhere is too thin to be noticed anywhere.
 
 ## 10. Fewer people drink, so this wine got smaller
@@ -91,6 +97,12 @@ Saucony put most of its marketing money into London races, a store and run clubs
 ![Poco Vino single-serve wine bottles](/images/blog/b2c-nov-17/poco-vino.jpg)
 
 Only 54% of American adults drink now, so [Poco Vino sells single servings in a perfume-style bottle](https://thedieline.com/americans-are-drinking-less-so-poco-vino-bet-on-a-smaller-bottle-and-sold-2-million-right-away/), and it sold 2 million in its first year.
+
+<figure class="chart wp" data-type="ring" data-kicker="Drinking" data-title="Only 54% of American adults drink now">
+<ul><li data-value="54">Only 54% of American adults drink now.</li></ul>
+<p>Poco Vino sells single servings in a perfume-style bottle, and it sold 2 million in its first year.</p>
+<figcaption>Source: The Dieline</figcaption>
+</figure>
 
 **Steal this:** if buyers want less, sell a smaller, nicer version.
 

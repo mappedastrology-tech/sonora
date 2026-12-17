@@ -39,11 +39,18 @@ Carter Nelson, a 26-year-old from Watertown, Minnesota, invented it and sells it
 
 It took years to become a product. Nelson told [Racket](https://racketmn.com/viral-mn-made-bucket-to-make-life-worthwhile-an-interview-with-multipail-inventor-carter-nelson), a Twin Cities news site, that the mold for the bucket cost about $200,000 and the one for the lid cost about $150,000, and that he put the company on hold until early 2024 because of the expense.
 
+<details class="reveal"><summary>How much did the mold for the bucket cost?</summary><p><strong>About $200,000</strong> was the cost of the bucket's mold, Nelson told Racket. Source: Racket.</p></details>
+<details class="reveal"><summary>How much did the mold for the lid cost?</summary><p><strong>About $150,000</strong> was the cost of the lid's mold, Nelson told Racket. Source: Racket.</p></details>
+
 ## How did the video spread?
 
 On Sunday, December 13, just after 7 p.m. Central, a Bluesky user called 852dude [posted a 54-second clip](https://www.yahoo.com/lifestyle/food-drink/articles/talked-viral-bucket-guy-minnesota-204929013.html) of Nelson showing off each feature. The clip had been [filmed at an Ace Hardware convention in September](https://www.inc.com/victoria-salves/5-gallon-bucket-viral-side-hustle-no-plans-quit-day-job/91451789), so the pitch that reached everyone in December was one Nelson had given at a hardware trade event about three months earlier.
 
 Nelson had never used Bluesky. He [told Racket](https://racketmn.com/viral-mn-made-bucket-to-make-life-worthwhile-an-interview-with-multipail-inventor-carter-nelson) he started getting emails that night saying he was blowing up there, so he made an account and had more than 1,000 followers within 10 minutes. It had [13,000 followers](https://www.yahoo.com/lifestyle/food-drink/articles/talked-viral-bucket-guy-minnesota-204929013.html) in less than a day. The actor Jon Cryer and Ben Collins, who runs The Onion, both posted about the bucket, and Inc. counted [more than 25,000 likes](https://www.inc.com/victoria-salves/5-gallon-bucket-viral-side-hustle-no-plans-quit-day-job/91451789) on the video.
+
+<details class="reveal"><summary>How many Bluesky followers did Nelson have 10 minutes after making an account?</summary><p><strong>More than 1,000</strong> people followed him within 10 minutes, he told Racket. Source: Racket.</p></details>
+<details class="reveal"><summary>How many followers did the account have in less than a day?</summary><p><strong>13,000</strong> people followed the account in less than a day. Source: Bring Me The News.</p></details>
+<details class="reveal"><summary>How many likes did Inc. count on the video?</summary><p><strong>More than 25,000</strong> people liked the video, by Inc.'s count. Source: Inc.</p></details>
 
 Jonah Berger, the Wharton marketing professor who wrote *Contagious*, [told NPR](https://www.npr.org/2026/12/16/nx-s1-6079958/bucket-viral-bluesky-multipail) that a simple object stands out when so much of the media is about technology. He also pointed to the bucket's practical value.
 

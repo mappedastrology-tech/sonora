@@ -20,6 +20,10 @@ When someone asks ChatGPT, Claude or Gemini for an Instagram post or a presentat
 
 Canva's co-founder put the idea simply: more and more work starts with an assistant, and the products that show up wherever that work is happening will be the ones that do well. Canva also says people who arrive this way are [2.5 times more likely to use its paid AI features](https://www.inc.com/robert-gillespie/canva-ai-assistants-mid-workflow-sales-channel/91445014). These are Canva's own figures, and it describes the revenue as early.
 
+<details class="reveal"><summary>How many people have signed up for Canva from inside an AI assistant since October?</summary><p><strong>Nearly 500,000</strong> people have signed up this way since October. Source: Canva.</p></details>
+<details class="reveal"><summary>How many of those first-time users were new to Canva or coming back after a long absence?</summary><p><strong>4 in 10</strong> people who first used Canva this way were new to it or returning after a long absence. Source: Canva.</p></details>
+<details class="reveal"><summary>How much more likely are these people to use Canva's paid AI features?</summary><p><strong>2.5 times</strong> is how much more likely Canva says they are to use its paid AI features. Source: Canva, reported by Inc.</p></details>
+
 **Why it matters:** an AI assistant is now a sign-up channel. If your product can be used from inside ChatGPT or Claude, the assistant can introduce you to someone in the middle of a task, which is the best moment anyone could ask for.
 
 ## 2. Cursor, the AI coding app, is now called Grok Build
@@ -49,6 +53,14 @@ OpenAI's always-on agents, called dots, can also keep working after the conversa
 HubSpot opened the public beta of [Inbound Agent](https://knowledge.hubspot.com/ai/create-and-set-up-inbound-agent) on December 1. It is an AI that chats with people on your website, answers questions about your product and offers a meeting link to the visitors who fit the criteria you set. Visitors who aren't a fit still get answers, and they aren't offered a call.
 
 The pricing is the interesting part. HubSpot charges credits only when the agent qualifies or partly qualifies a lead, and [Salesdorado reports](https://salesdorado.com/en/news/hubspot-inbound-agent-lead-qualification/) that works out to about $10 for a fully qualified lead and $1 for an email address. Visitors who don't qualify cost nothing.
+
+<figure class="chart wp" data-type="ladder" data-unit="$" data-kicker="HubSpot's pricing" data-title="HubSpot charges for the leads its agent qualifies">
+<ul>
+<li data-value="10" data-label="a fully qualified lead">HubSpot's Inbound Agent works out to about $10 for a fully qualified lead.</li>
+<li data-value="1" data-label="an email address">It works out to about $1 for an email address.</li>
+</ul>
+<figcaption>Source: Salesdorado</figcaption>
+</figure>
 
 **Why it matters:** pricing an AI feature by the result it gets removes the biggest objection buyers have to AI tools, which is paying for something that might not work.
 
