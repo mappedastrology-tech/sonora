@@ -1,6 +1,8 @@
 ---
 import { render } from 'astro:content';
 import Post from '../../layouts/Post.astro';
+import TypedPost from '../../layouts/TypedPost.astro';
+import { inferType, sectionsFromMarkdown } from '../../lib/post-type.mjs';
 import {
   getPublishedPosts,
   postPath,
@@ -35,7 +37,9 @@ interface Props {
 }
 
 const { post, related } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const type = inferType(post.id, post.data);
+const sections = type ? sectionsFromMarkdown(post.body ?? '') : [];
 
 const path = postPath(post);
 const minutes = readingTime(post.body ?? '');
@@ -68,13 +72,31 @@ const faqs = extractFaqs(post.body ?? '');
 if (faqs.length) schema.push(faqSchema(faqs, path));
 ---
 
-<Post
-  post={post}
-  readingMinutes={minutes}
-  related={related.slice(0, 2)}
-  path={path}
-  ogImage={ogImage}
-  schema={schema}
->
-  <Content />
-</Post>
+{
+  type ? (
+    <TypedPost
+      post={post}
+      type={type}
+      headings={headings.filter((h) => h.depth === 2)}
+      sections={sections}
+      readingMinutes={minutes}
+      related={related.slice(0, 2)}
+      path={path}
+      ogImage={ogImage}
+      schema={schema}
+    >
+      <Content />
+    </TypedPost>
+  ) : (
+    <Post
+      post={post}
+      readingMinutes={minutes}
+      related={related.slice(0, 2)}
+      path={path}
+      ogImage={ogImage}
+      schema={schema}
+    >
+      <Content />
+    </Post>
+  )
+}

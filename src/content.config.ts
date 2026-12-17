@@ -29,6 +29,19 @@ const blog = defineCollection({
     topic: z.enum(['Search', 'Positioning', 'AI answers', 'Measurement']),
     /* One line lifted from the post, shown on the featured card. */
     pullQuote: z.string().optional(),
+    /* Which social lane the post belongs to. Picks the page layout; a post
+       without one keeps the standard article page. Weekly roundups are also
+       recognised by slug (src/lib/post-type.mjs). */
+    type: z.enum(['ai-news', 'b2c', 'b2b', 'grow', 'viral']).optional(),
+    /* A short line under the headline. Falls back to a shortened description. */
+    dek: z.string().optional(),
+    /* Grow your business: the headline numbers and who measured them. */
+    stats: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
+    statsSource: z.string().optional(),
+    /* Viral or Signal: the numbers strip and the dated timeline. */
+    numbers: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
+    numbersSource: z.string().optional(),
+    timeline: z.array(z.object({ date: z.string(), text: z.string() })).optional(),
   }),
 });
 

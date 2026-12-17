@@ -7,6 +7,27 @@ image: "/images/blog/fortinet-homepage-dropped-from-google-brand-search/header.j
 imageAlt: "A laptop showing a page of search results on a white desk, with a coffee and a phone beside it"
 topic: "Search"
 pullQuote: "Five self-ranking lists earned about 408 visits a month on a site that earned about 2.24 million."
+type: "viral"
+dek: "The homepage is back, but the case is a useful warning for any B2B team publishing content mainly to win search or AI citations."
+numbers:
+  - value: "48%"
+    label: "drop in estimated monthly visits in nine days"
+  - value: "2.24M → 1.16M"
+    label: "estimated monthly visits, Nov 28 to Dec 7"
+  - value: "$930K"
+    label: "a month, roughly, to buy the lost traffic with search ads"
+  - value: "45,000"
+    label: "US searches a month for \"fortinet\""
+numbersSource: "Ahrefs estimates reported by Simplitas"
+timeline:
+  - date: "Nov 23"
+    text: "The homepage is the first result for \"fortinet\""
+  - date: "Nov 27"
+    text: "The homepage drops out of searches for the brand"
+  - date: "Dec 6"
+    text: "Lily Ray of Amsive posts about the drop on X"
+  - date: "Dec 8"
+    text: "The homepage is back"
 draft: false
 ---
 
