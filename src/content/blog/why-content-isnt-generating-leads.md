@@ -3,8 +3,8 @@ title: "Why Your Content Isn't Generating Leads"
 description: "Most content programs fail at one of four points: the wrong queries, unclear positioning, no distribution, or measuring traffic instead of pipeline."
 date: 2026-08-24
 author: "Taylor Corbett"
-image: "/images/blog/why-content-isnt-generating-leads.png"
-imageAlt: "The Sonora arch mark in gold on a deep navy field, with faint waves radiating outward"
+image: "/images/blog/why-content-isnt-generating-leads/header.jpg"
+imageAlt: "Three colleagues at a whiteboard with a hand-drawn marketing funnel and sticky notes"
 topic: "Search"
 pullQuote: "Publishing more rarely helps. If you rank for questions nobody buys from, doubling output doubles the wrong thing."
 draft: false
