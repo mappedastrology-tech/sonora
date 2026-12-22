@@ -3,8 +3,8 @@ title: "How Do You Get Your Product Mentioned in AI Answers?"
 description: "Cyber Week showed buyers now make their shortlist inside AI tools. Here's what that changes, and six things that raise the odds your product gets named."
 date: 2026-12-10
 author: "Taylor Corbett"
-image: "/images/blog/how-to-get-your-product-mentioned-in-ai-answers/header.jpg"
-imageAlt: "A woman at a sunny desk reading an AI chat answer on her laptop, with an open notebook beside it"
+image: "/images/blog/how-to-get-your-product-mentioned-in-ai-answers.png"
+imageAlt: "A long store receipt lying in loose curls on a navy background"
 topic: "AI answers"
 pullQuote: "The AI is now the first sales conversation your buyer has with you, and you are not in the room for it."
 draft: false
