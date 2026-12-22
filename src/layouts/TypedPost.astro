@@ -252,7 +252,7 @@ const bodyHtml = sectionize(await Astro.slots.render('default'), type, sections)
           {type === 'viral' && d.image && (
             <img class="tp-body-img" src={d.image} alt={d.imageAlt ?? ''} width="1200" height="800" />
           )}
-          {look === 'grow' && d.image && (
+          {look === 'grow' && type !== 'guide' && d.image && (
             <img class="tp-body-img" src={d.image} alt={d.imageAlt ?? ''} width="1200" height="800" />
           )}
           <div class="prose post-body tp-body" set:html={bodyHtml} />
