@@ -24,11 +24,10 @@ export const GET: APIRoute = async () => {
 
   const body = `# Sonora
 
-> Sonora is a search and content strategy practice run by Taylor Corbett. It
-> helps companies that need pipeline get found by their buyers — AI search
-> visibility (answer engine optimization), SEO, positioning, and content
-> direction. Sonora sets strategy and directs the work; the client's team or
-> contractors produce it.
+> Sonora is a consultancy run by Taylor Corbett that grows pipeline with
+> marketing for startups and B2B software companies. The work covers
+> positioning, content, SEO and AI search. Sonora sets strategy and directs the
+> work; the client's team or contractors produce it.
 
 ## Core pages
 

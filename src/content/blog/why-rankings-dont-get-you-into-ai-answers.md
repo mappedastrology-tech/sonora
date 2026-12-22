@@ -3,8 +3,8 @@ title: "Why Doesn't My Site Show Up in AI Answers?"
 description: "Ranking well improves your odds of being cited by ChatGPT, Claude, and Gemini — it doesn't guarantee it. Here's what decides it, and what to fix first."
 date: 2026-08-24
 author: "Taylor Corbett"
-image: "/images/blog/why-rankings-dont-get-you-into-ai-answers.png"
-imageAlt: "Sonora arch mark in navy on a warm paper field"
+image: "/images/blog/why-rankings-dont-get-you-into-ai-answers/header.jpg"
+imageAlt: "A woman at a home office desk comparing search results on one screen with an AI chat answer on the other"
 topic: "AI answers"
 pullQuote: "Ranking well and being cited are two different systems, and most teams are still measuring only one of them."
 draft: false
