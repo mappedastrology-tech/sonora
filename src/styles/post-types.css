@@ -86,6 +86,8 @@
 
 .tp-body .fig img { width: 100%; height: auto; border-radius: 4px; }
 
+.tp-body .fig-credit { display: block; margin-top: 10px; font-size: 0.82rem; line-height: 1.45; color: var(--muted); }
+
 .tp-body .callout { padding: 16px 20px; border-radius: 4px; font-size: 1rem; line-height: 1.6; }
 
 .tp-body .callout strong { color: var(--ink); }
@@ -301,6 +303,12 @@
   .tp-b2c .tp-body .sec-has-fig:nth-of-type(even) > .fig { grid-column: 2; }
   .tp-b2c .tp-body .sec-has-fig > .fig img { aspect-ratio: 4 / 3; object-fit: cover; }
   .tp-b2c .tp-body .sec-has-fig > p:not(.fig):not(.sec-n) { font-size: 1.02rem; }
+
+  /* A credited campaign picture shows whole, not cropped. */
+  .tp-b2c .tp-body .sec-has-fig > .fig-credited img { aspect-ratio: auto; object-fit: contain; }
+
+  /* A chart or interactive piece that ends a story runs under both columns. */
+  .tp-b2c .tp-body .sec-story.sec-has-fig > .wp { grid-column: 1 / -1; grid-row: 41; margin-top: 2.5em; }
 }
 
 /* ==========================================================================
