@@ -97,7 +97,8 @@ export function firstSentence(md) {
  * Splits a typed post's rendered HTML into one <section> per <h2> so each post
  * type's layout can style its stories, and marks the pieces those layouts use:
  *
- * - the paragraph that holds only an image (.fig)
+ * - the paragraph that holds only an image (.fig), or an image with a line of
+ *   *italics* right under it, which becomes its credit (.fig-credit)
  * - "Why it matters" and "What to steal" paragraphs (.callout)
  * - a story's number, and a "Story 2 of 6" / "Step 2 of 6" label
  * - a section written as a day-by-day plan (.sec-days)
@@ -114,6 +115,10 @@ export function sectionize(html, type, sections) {
   const mark = (chunk) =>
     chunk
       .replace(/<p>\s*(<img\b[^>]*>)\s*<\/p>/g, '<p class="fig">$1</p>')
+      .replace(
+        /<p>\s*(<img\b[^>]*>)\s*<em>([\s\S]*?)<\/em>\s*<\/p>/g,
+        '<p class="fig fig-credited">$1<span class="fig-credit">$2</span></p>'
+      )
       .replace(/<p>(\s*<strong>\s*Why it matters)/gi, '<p class="callout callout-why">$1')
       .replace(
         /<p>(\s*<strong>\s*(What to steal|Steal this|The idea to steal))/gi,
@@ -130,7 +135,7 @@ export function sectionize(html, type, sections) {
     );
     const cls = ['sec', s.story ? 'sec-story' : 'sec-close'];
     if (s.days) cls.push('sec-days');
-    if (/class="fig"/.test(chunk)) cls.push('sec-has-fig');
+    if (/class="fig[" ]/.test(chunk)) cls.push('sec-has-fig');
     const head = s.story
       ? `<p class="sec-n" aria-hidden="true">${String(s.n).padStart(2, '0')}</p>` +
         `<p class="sec-label">${word} ${s.n} of ${s.total}</p>`
