@@ -304,8 +304,7 @@
   .tp-b2c .tp-body .sec-has-fig > .fig img { aspect-ratio: 4 / 3; object-fit: cover; }
   .tp-b2c .tp-body .sec-has-fig > p:not(.fig):not(.sec-n) { font-size: 1.02rem; }
 
-  /* A credited campaign picture shows whole, and stays beside the words. */
-  .tp-b2c .tp-body .sec-has-fig > .fig-credited { position: sticky; top: 110px; }
+  /* A credited campaign picture shows whole, not cropped. */
   .tp-b2c .tp-body .sec-has-fig > .fig-credited img { aspect-ratio: auto; object-fit: contain; }
 
   /* A chart or interactive piece that ends a story runs under both columns. */
