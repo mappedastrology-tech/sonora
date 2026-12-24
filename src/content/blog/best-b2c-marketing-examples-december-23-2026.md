@@ -29,14 +29,6 @@ Brad Scott, Thinkerbell's head of social, explained the idea this way: "Jetstar 
 
 Every like moved a real person closer to a real prize, so liking the stream felt like helping her. Most B2B brands can't put a customer on a Christmas tree, but they can give their audience a goal to push toward together, such as a donation that unlocks at a number of sign-ups or a feature that ships once enough users vote for it.
 
-<figure class="chart wp" data-type="ladder" data-unit="" data-color="navy" data-kicker="Likes on the livestream" data-title="Jetstar's livestream beat its target 23 times over">
-<ul>
-<li data-value="4200000" data-label="likes in four hours">The livestream got 4.2 million likes in four hours</li>
-<li data-value="180000" data-label="likes set as the target">The target was 180,000 likes</li>
-</ul>
-<figcaption>Source: Jetstar and Thinkerbell, via Campaign Brief, December 18, 2026</figcaption>
-</figure>
-
 ## Why did Ikea build its storage products into a puffer jacket?
 
 ![A model holds open Ikea's oversized blue jacket to show the storage compartments sewn into the lining, with close-ups of the products they are based on](/images/blog/best-b2c-marketing-examples-december-23-2026/ikea-storage-jacket.jpg)
@@ -63,14 +55,6 @@ Netflix also gave away ten novelty gifts made with the art collective MSCHF, inc
 
 What I like here is that Netflix built on what its own data showed. It gave people who were already watching crime dramas permission to keep going and call it festive. B2B teams can do the same with product usage data by finding what customers actually do in a season and building the campaign around that.
 
-<figure class="chart wp" data-type="ring" data-kicker="Netflix's own viewing data" data-title="More than 60% of members watched a holiday movie last year">
-<ul>
-<li data-value="60" data-label="of Netflix members watched a holiday movie last year">More than 60% of Netflix members watched a holiday movie last year</li>
-</ul>
-<p>Even so, the majority of December viewing on Netflix is non-holiday titles, and that is the fact the whole campaign is built on.</p>
-<figcaption>Source: Netflix, December 14 and 15, 2026</figcaption>
-</figure>
-
 ## How is Chipotle answering a Nathan Fielder tweet from 2013?
 
 ![Chipotle's film poster for You Can See Every Gift Card, showing half of a woman's surprised face as she holds up a gift card](/images/blog/best-b2c-marketing-examples-december-23-2026/chipotle-gift-card-film.jpg)
@@ -83,12 +67,6 @@ Chipotle is answering the tweet by making the film Nathan Fielder's request call
 There is something in it for people without a video too. Chipotle offered 156 free gift cards to people who commented, one for each month since the request, and a $10 bonus code with the first 15,000 online orders of at least $50 in e-gift cards. The campaign was made with the agency GUT Miami.
 
 For any brand, the takeaway is to look back through your own history. Old customer posts, early product jokes and forgotten promises are material your audience already has a connection to, and finishing something people started years ago gives them a reason to share it again.
-
-<figure class="compare wp">
-<div data-label="December 2013"><p class="bubble">Nathan Fielder asks his followers to send him videos of friends and family opening Chipotle gift cards.</p><p>The request was posted on what was then Twitter.</p></div>
-<div data-label="December 2026"><p class="bubble">Chipotle asks its own fans for the same videos and turns them into a film.</p><p>The premiere is set for exactly 13 years after the request.</p></div>
-<figcaption>Source: Marketing Dive, December 17, 2026</figcaption>
-</figure>
 
 ## Why did Krispy Kreme make an M&S-style ad for a glazed ham?
 
@@ -108,17 +86,13 @@ A parody works when the audience knows the original by heart, and hiring a direc
 ![Two Kraft Singles Bun Melter cushions, one in its cheese-style packaging, on snowy stadium seats](/images/blog/best-b2c-marketing-examples-december-23-2026/kraft-singles-bun-melter.jpg)
 *The Bun Melter in the stands. Image: Kraft Singles, via [Parade](https://parade.com/food/kraft-singles-is-turning-its-iconic-american-cheese-slice-into-a-15-heated-seat-cushion-for-football-fans).*
 
-The Bun Melter is a $15 portable heated seat cushion that looks like a slice of Kraft Singles, made for football fans sitting in cold stadiums. [Parade reports](https://parade.com/food/kraft-singles-is-turning-its-iconic-american-cheese-slice-into-a-15-heated-seat-cushion-for-football-fans) that it heats to 150°F, which the brand calls the ideal melting temperature for its slices, and that it runs on a rechargeable battery with three heat settings.
+The Bun Melter is a $15 portable heated seat cushion that looks like a slice of Kraft Singles, made for football fans sitting in cold stadiums. [Parade reports](https://parade.com/food/kraft-singles-is-turning-its-iconic-american-cheese-slice-into-a-15-heated-seat-cushion-for-football-fans) that it heats to 150°F, which the brand calls the ideal melting temperature for its slices, and that it runs for up to five hours on a rechargeable battery.
 
 Kraft Singles is Kraft Heinz's sliced American cheese, and football season is one of its biggest sales moments of the year. According to [LBB's coverage of the launch](https://lbbonline.com/news/kraft-singles-bun-melter-nfl-activation), the brand sells more than 75 million pounds of cheese during football season, and cheeseburgers rank among the top three game day entrées for NFL fans.
 
 The cushion sells online at BunMelter.com while supplies last. Kraft Singles also planned to bring it to fans at the Philadelphia Eagles' Christmas Eve game and a Kansas City Chiefs game in January, with a limited number to give away. The Kitchen, Kraft Heinz's in-house agency, made the campaign.
 
 Kraft knows exactly when people buy its cheese, so it showed up in that moment with something a fan in a cold seat can use. If you know the week your customers need you most, that week is where your most memorable idea belongs.
-
-<details class="reveal"><summary>How much cheese does Kraft Singles sell during football season?</summary><p><strong>75 million+</strong> pounds of cheese is what the brand says it sells in football season alone. Source: Kraft Heinz, via LBB.</p></details>
-<details class="reveal"><summary>How hot does the Bun Melter get?</summary><p><strong>150°F</strong> is the temperature the brand calls ideal for melting a slice. Source: Kraft Singles, via Parade.</p></details>
-<details class="reveal"><summary>How long does it stay warm?</summary><p><strong>5 hours</strong> is the longest it runs on one charge. Source: Kraft Singles, via Parade.</p></details>
 
 ## How do these six campaigns connect?
 
