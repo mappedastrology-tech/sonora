@@ -32,7 +32,7 @@ Every like moved a real person closer to a real prize, so liking the stream felt
 <figure class="chart wp" data-type="ladder" data-unit="" data-color="navy" data-kicker="Likes on the livestream" data-title="Jetstar's livestream beat its target 23 times over">
 <ul>
 <li data-value="4200000" data-label="likes in four hours">The livestream got 4.2 million likes in four hours</li>
-<li data-value="180000" data-label="likes was the target">The target was 180,000 likes</li>
+<li data-value="180000" data-label="likes set as the target">The target was 180,000 likes</li>
 </ul>
 <figcaption>Source: Jetstar and Thinkerbell, via Campaign Brief, December 18, 2026</figcaption>
 </figure>
