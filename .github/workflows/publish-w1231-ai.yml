@@ -1,0 +1,40 @@
+# One-off: puts the December 31 AI news post (pull request 37) on the site
+# shortly before its 7 PM Central social post. Three start times, because
+# GitHub can start a scheduled job late. Later starts do nothing once the
+# post is merged. Safe to delete after December 31, 2026.
+name: Publish the December 31 AI news post
+
+on:
+  schedule:
+    - cron: "17 0 1 1 *" # 6:17 PM Central, December 31
+    - cron: "33 0 1 1 *" # 6:33 PM Central
+    - cron: "48 0 1 1 *" # 6:48 PM Central
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: publish-w1231-ai
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge pull request 37 if it is still open and unchanged
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: "37"
+          SHA: "29a80b4e7c113454423b538e4d44dc5736c22301"
+        run: |
+          set -euo pipefail
+          if [ "$(date -u +%F)" != "2027-01-01" ]; then
+            echo "Not the publishing day, nothing to do."
+            exit 0
+          fi
+          state=$(gh api "repos/$REPO/pulls/$PR" --jq .state)
+          if [ "$state" != "open" ]; then
+            echo "Pull request $PR is already $state, nothing to do."
+            exit 0
+          fi
+          gh api -X PUT "repos/$REPO/pulls/$PR/merge" -f merge_method=squash -f sha="$SHA"
