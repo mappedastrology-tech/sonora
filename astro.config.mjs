@@ -53,7 +53,20 @@ const sourceFile = (pathname) => {
   return `src/pages/${pathname.slice(1)}.astro`;
 };
 
+/* The newsroom changes whenever stories are added, so its pages are dated
+   from the data file's own `updated` field rather than from the page code. */
+const newsroomUpdated = () => {
+  try {
+    const raw = JSON.parse(readFileSync('src/data/newsroom.json', 'utf8')).updated;
+    const date = new Date(raw);
+    return Number.isNaN(date.valueOf()) ? null : date;
+  } catch {
+    return null;
+  }
+};
+
 const lastmodFor = (pathname) => {
+  if (pathname === '/newsroom' || pathname.startsWith('/newsroom/')) return newsroomUpdated();
   const file = sourceFile(pathname);
   const fromPost = pathname.startsWith('/blog/') ? frontmatterDate(file) : null;
   return fromPost ?? gitLastModified(file);

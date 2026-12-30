@@ -1,0 +1,160 @@
+---
+/**
+ * /newsroom/<category> — every story in one category, newest first, grouped
+ * by week, with the category's history at the top.
+ */
+import Base from '../../layouts/Base.astro';
+import NewsroomNav from '../../components/NewsroomNav.astro';
+import StoryArt from '../../components/StoryArt.astro';
+import { ALL_STORIES, CATEGORIES, UPDATED, weekOf, formatDay } from '../../lib/newsroom';
+import type { Story } from '../../lib/newsroom';
+import { breadcrumbSchema } from '../../lib/schema';
+import { absoluteUrl } from '../../lib/site';
+
+export function getStaticPaths() {
+  return [
+    ...CATEGORIES.map((c) => ({ params: { category: c.slug }, props: { name: c.name, blurb: c.blurb } })),
+    {
+      params: { category: 'viral' },
+      props: { name: 'Going viral', blurb: 'Marketing moments that took off fast, filed while they were still moving.' },
+    },
+  ];
+}
+
+const { category } = Astro.params;
+const { name, blurb } = Astro.props;
+const path = `/newsroom/${category}`;
+const stories: Story[] =
+  category === 'viral' ? ALL_STORIES.filter((s) => s.viral) : ALL_STORIES.filter((s) => s.category === category);
+
+const thisWeek = weekOf(UPDATED);
+const weeks: string[] = [];
+for (let i = 7; i >= 0; i--) {
+  const d = new Date(`${thisWeek}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - i * 7);
+  weeks.push(d.toISOString().slice(0, 10));
+}
+const perWeek = weeks.map((w) => ({ w, n: stories.filter((s) => weekOf(s.date) === w).length }));
+const max = Math.max(1, ...perWeek.map((p) => p.n));
+const groups = [...new Set(stories.map((s) => weekOf(s.date)))].map((w) => ({
+  w,
+  items: stories.filter((s) => weekOf(s.date) === w),
+}));
+const ext = { target: '_blank', rel: 'noopener' };
+const catName = (slug: string) => CATEGORIES.find((c) => c.slug === slug)?.name;
+
+const schema = [
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Newsroom', path: '/newsroom' },
+    { name, path },
+  ]),
+  {
+    '@type': 'CollectionPage',
+    '@id': `${absoluteUrl(path)}#page`,
+    url: absoluteUrl(path),
+    name: `${name} news | The Sonora Newsroom`,
+    description: blurb,
+    dateModified: UPDATED,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: stories.slice(0, 50).map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: s.url, name: s.title })),
+    },
+  },
+];
+---
+<Base
+  title={`${name} News — The Sonora Newsroom`}
+  description={`${blurb} Every story links to the original reporting.`}
+  path={path}
+  schema={schema}
+>
+  <header class="head">
+    <div class="container hgrid">
+      <div>
+        <p class="crumb"><a href="/newsroom">The Sonora Newsroom</a></p>
+        <h1>{name}</h1>
+        <p class="blurb">{blurb}</p>
+      </div>
+      <div class="stats">
+        <dl>
+          <div><dd>{stories.length}</dd><dt>stories filed</dt></div>
+          <div><dd>{perWeek[perWeek.length - 1].n}</dd><dt>this week</dt></div>
+          <div><dd>{new Set(stories.map((s) => s.outlet)).size}</dd><dt>sources</dt></div>
+        </dl>
+        <div class="spark" aria-label="Stories per week, last eight weeks">
+          {perWeek.map((p, i) => (
+            <span title={`Week of ${formatDay(p.w)}: ${p.n}`}>
+              <i class={i === perWeek.length - 1 ? 'now' : ''} style={`height:${Math.max(3, (p.n / max) * 64)}px`}></i>
+              <em>{formatDay(p.w)}</em>
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <NewsroomNav current={category} />
+
+  <section class="list">
+    <div class="container">
+      {groups.map((g) => (
+        <div class="week">
+          <h2>Week of {formatDay(g.w, { month: 'long', day: 'numeric' })} <span>{g.items.length} {g.items.length === 1 ? 'story' : 'stories'}</span></h2>
+          <ul>
+            {g.items.map((s) => (
+              <li>
+                <a class="thumb" href={s.url} {...ext}><StoryArt story={s} ratio="4 / 3" /></a>
+                <div>
+                  <p class="meta">{category === 'viral' ? `${catName(s.category)} · ` : ''}{formatDay(s.date, { weekday: 'short', month: 'short', day: 'numeric' })}</p>
+                  <a class="th" href={s.url} {...ext}>{s.title}</a>
+                  {s.summary && <p class="dek">{s.summary}</p>}
+                  <p class="by">Read it at {s.outlet} ↗{s.coveredIn && <a class="cov" href={s.coveredIn}>Read our take →</a>}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {stories.length === 0 && <p class="empty">New stories land here as soon as they are checked.</p>}
+    </div>
+  </section>
+</Base>
+
+<style>
+  a { color: inherit; text-decoration: none; }
+  .head { padding: 48px 0 36px; }
+  .hgrid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+  .crumb { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+  .crumb a { border-bottom: 2px solid var(--accent); }
+  .head h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); letter-spacing: -0.04em; margin-top: 10px; }
+  .blurb { color: var(--muted); margin-top: 10px; max-width: 52ch; }
+  .stats dl { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); margin: 0; }
+  .stats div { padding-top: 12px; }
+  .stats dd { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 2rem; color: var(--ink); line-height: 1; }
+  .stats dt { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .spark { display: flex; gap: 6px; align-items: flex-end; margin-top: 20px; height: 92px; }
+  .spark span { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .spark i { display: block; width: 100%; background: var(--ink); border-radius: 999px 999px 1px 1px; }
+  .spark i.now { background: var(--accent); }
+  .spark em { font-style: normal; font-size: 10px; color: var(--muted); margin-top: 4px; white-space: nowrap; }
+  .list { padding: 24px 0 96px; }
+  .week { margin-top: 40px; }
+  .week h2 { font-size: 15px; font-family: var(--font-body); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+  .week h2 span { color: var(--muted); font-weight: 400; letter-spacing: 0; text-transform: none; margin-left: 8px; }
+  .week ul { list-style: none; padding: 0; margin: 0; }
+  .week li { display: grid; grid-template-columns: 200px 1fr; gap: 28px; padding: 24px 0; border-bottom: 1px solid var(--rule); }
+  .meta { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .th { display: block; font-family: var(--font-heading); font-weight: 600; color: var(--ink); font-size: 1.25rem; line-height: 1.3; margin-top: 6px; }
+  .th:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  .dek { margin-top: 8px; font-size: 16px; }
+  .by { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .cov { margin-left: 14px; color: var(--ink); font-weight: 600; border-bottom: 2px solid var(--accent); }
+  .empty { color: var(--muted); margin-top: 40px; }
+  @media (max-width: 900px) {
+    .hgrid { grid-template-columns: 1fr; gap: 28px; }
+    .week li { grid-template-columns: 110px 1fr; gap: 16px; }
+    .th { font-size: 1.05rem; }
+    .dek { display: none; }
+  }
+</style>

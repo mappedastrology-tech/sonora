@@ -670,3 +670,20 @@ places worth checking first:
 - **Netlify dashboard** — build failures, form submissions, DNS, HTTPS.
 - **`npm run verify` output** — it names the page and the problem.
 - **The Netlify build log** — it names the file and the line.
+
+---
+
+## The newsroom
+
+`/newsroom` is a magazine-style front page of the marketing stories Sonora
+reads, with a page per category (`/newsroom/ai`, `/newsroom/b2b`,
+`/newsroom/brands`, `/newsroom/grow`, `/newsroom/viral`).
+
+Every story is one entry in `src/data/newsroom.json`. A scheduled task adds new
+stories from Sonora HQ, so there is nothing to edit here by hand. A story only
+appears on the live site when its `checked` field is `true`, which the task
+sets after Hazel and Wren have proofread and fact-checked it. Deploy previews
+show every story, checked or not, so the layout can be reviewed.
+
+A story can carry its own `photo` (a path under `public/images/newsroom/`). A
+story without one gets a drawn tile in its category's colors.

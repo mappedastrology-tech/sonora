@@ -1,0 +1,112 @@
+---
+/**
+ * Top of the newsroom: what's moving this week and what to do about it. Topics
+ * come from src/data/newsroom-topics.json (written by the newsroom scheduled
+ * task and checked before production shows them).
+ */
+import topicsData from '../data/newsroom-topics.json';
+import { ALL_STORIES, formatDay, SHOW_UNCHECKED } from '../lib/newsroom';
+import NewsletterForm from './NewsletterForm.astro';
+
+const byId = new Map(ALL_STORIES.map((s) => [s.id, s]));
+const showTopics = topicsData.checked || SHOW_UNCHECKED;
+const topics = showTopics
+  ? topicsData.topics.map((t) => ({ ...t, items: t.stories.map((id) => byId.get(id)).filter(Boolean) }))
+      .filter((t) => t.items.length > 0)
+  : [];
+const ext = { target: '_blank', rel: 'noopener' };
+---
+{topics.length > 0 && (
+<section class="brief" aria-labelledby="brief-heading">
+  <div class="container">
+    <div class="bhead">
+      <h2 id="brief-heading">This week in marketing</h2>
+      <p>Week of {formatDay(topicsData.week, { month: 'long', day: 'numeric' })}</p>
+    </div>
+    <div class="bgrid">
+      <div class="panel moving">
+        <p class="ph">What's moving</p>
+        <ol>
+          {topics.map((t, i) => (
+            <li class="t">
+              {t.image && <img class="ti" src={t.image} alt={t.imageAlt ?? ''} width="160" height="107" loading="lazy" decoding="async" />}
+              <div class="tb">
+              <div class="tt">
+                <h3>{t.name}</h3>
+                <span class="cnt">{t.items.length} stories</span>
+              </div>
+              <p class="tk">{t.takeaway}</p>
+              <p class="src">
+                {t.items.map((s, j) => (
+                  <>{j > 0 && <span aria-hidden="true"> · </span>}<a href={s!.url} {...ext} title={s!.title}>{s!.outlet} ↗</a></>
+                ))}
+              </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="side">
+        <div class="panel todo">
+          <p class="ph">What to do about it</p>
+          <ol>
+            {topics.map((t, i) => (
+              <li><span class="n">{i + 1}</span><p><b>{t.name}.</b> {t.action}</p></li>
+            ))}
+          </ol>
+        </div>
+        <div class="panel news">
+          <p class="ph">Get the newsletter</p>
+          <p class="nl">A monthly email on search and pipeline, with the marketing trends, AI search shifts and resources worth your time.</p>
+          <NewsletterForm id="newsroom-newsletter" variant="page" label="" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+)}
+
+<style>
+  .brief { background: var(--paper); padding: 34px 0 40px; }
+  .bhead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+  .bhead h2 { font-family: var(--font-heading); font-size: 1.7rem; color: var(--ink); margin: 0; }
+  .bhead p { color: var(--muted); font-size: 14px; margin: 0; }
+  .bgrid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .side { display: grid; gap: 20px; }
+  .panel { background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 22px 24px; }
+  .ph { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--ink); margin: 0 0 12px; padding-bottom: 10px; border-bottom: 2px solid var(--accent); display: inline-block; }
+  ol { list-style: none; margin: 0; padding: 0; }
+
+  .t { display: grid; grid-template-columns: 160px 1fr; gap: 18px; padding: 16px 0; border-top: 1px solid var(--rule); }
+  .t:first-child { border-top: 0; padding-top: 4px; }
+  .ti { width: 160px; height: 107px; object-fit: cover; border-radius: 3px; display: block; }
+  .tt { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .tt h3 { font-family: var(--font-heading); font-size: 1.12rem; color: var(--ink); margin: 0; }
+  .cnt { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .tk { color: var(--body); font-size: 15px; line-height: 1.5; margin: 5px 0 6px; }
+  .src { font-size: 12.5px; color: var(--muted); margin: 0; }
+  .src a { color: var(--ink); font-weight: 600; border-bottom: 1px solid var(--rule); }
+
+  .todo li { display: grid; grid-template-columns: 26px 1fr; gap: 6px; padding: 10px 0; border-top: 1px solid var(--rule); }
+  .todo li:first-child { border-top: 0; padding-top: 2px; }
+  .todo .n { font-family: var(--font-heading); font-weight: 600; font-size: 1.15rem; color: var(--ink); line-height: 1.3; }
+  .todo p { margin: 0; color: var(--body); font-size: 14.5px; line-height: 1.45; }
+  .todo b { color: var(--ink); }
+
+
+  .news { background: var(--ink); border-color: var(--ink); }
+  .news .ph { color: var(--accent); }
+  .news .nl { color: var(--paper); }
+  .news :global(.btn) { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+  .news :global(.btn:hover) { background: var(--paper); border-color: var(--paper); }
+  .news :global(input[type='email']) { border-color: transparent; }
+  .nl { color: var(--body); font-size: 14.5px; line-height: 1.5; margin: 0 0 14px; }
+  .news :global(label) { display: none; }
+
+  @media (max-width: 900px) {
+    .bgrid { grid-template-columns: 1fr; }
+    .bhead { flex-direction: column; gap: 2px; }
+    .t { grid-template-columns: 1fr; gap: 10px; }
+    .ti { width: 100%; height: auto; aspect-ratio: 3 / 2; }
+  }
+</style>

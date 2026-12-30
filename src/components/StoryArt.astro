@@ -1,0 +1,107 @@
+---
+/**
+ * A story's picture. Its own photo when it has one; otherwise a drawn tile in
+ * the category's colors with the brand arch, so a story never shows a missing
+ * image or someone else's artwork.
+ */
+import type { Story } from '../lib/newsroom';
+import { categoryBySlug } from '../lib/newsroom';
+
+interface Props {
+  story: Story;
+  ratio?: string;
+  eager?: boolean;
+}
+const { story, ratio = '3 / 2', eager = false } = Astro.props;
+const category = categoryBySlug(story.category);
+/* Pick one of five arch arrangements from the story id, so neighboring tiles
+   differ and the same story always draws the same way. */
+let hash = 2166136261;
+for (const ch of story.id) hash = Math.imul(hash ^ ch.charCodeAt(0), 16777619) >>> 0;
+const layout = hash % 5;
+---
+{
+  story.photo ? (
+    <img
+      class="art"
+      src={story.photo}
+      alt={story.photoAlt ?? ''}
+      style={`aspect-ratio:${ratio}`}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  ) : (
+    <div class="art tile" data-cat={story.category} data-layout={layout} style={`aspect-ratio:${ratio}`} aria-hidden="true">
+      <span class="arch a1"></span>
+      <span class="arch a2"></span>
+      <span class="arch a3"></span>
+      <span class="label">{category?.name}</span>
+      <span class="outlet">{story.outlet}</span>
+    </div>
+  )
+}
+<style>
+  .art {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 3px;
+  }
+  .tile {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    container-type: inline-size;
+  }
+  .arch {
+    position: absolute;
+    bottom: -2px;
+    border-radius: 999px 999px 0 0;
+  }
+  .a1 { left: 8%;  width: 24%; height: 44%; background: var(--accent); }
+  .a2 { left: 36%; width: 24%; height: 60%; border: 3px solid var(--accent); border-bottom: 0; }
+  .a3 { left: 64%; width: 24%; height: 34%; background: var(--paper); opacity: 0.92; }
+  [data-layout='1'] .a1 { left: 54%; width: 40%; height: 64%; }
+  [data-layout='1'] .a2 { left: 30%; width: 18%; height: 40%; }
+  [data-layout='1'] .a3 { left: 6%; width: 18%; height: 26%; }
+  [data-layout='2'] .a1 { left: 6%; width: 52%; height: 50%; }
+  [data-layout='2'] .a2 { left: 62%; width: 30%; height: 64%; }
+  [data-layout='2'] .a3 { display: none; }
+  [data-layout='3'] .a1 { left: 70%; width: 22%; height: 30%; }
+  [data-layout='3'] .a2 { left: 8%; width: 32%; height: 58%; }
+  [data-layout='3'] .a3 { left: 44%; width: 22%; height: 46%; }
+  [data-layout='4'] .a1 { left: 40%; width: 20%; height: 64%; }
+  [data-layout='4'] .a2 { left: 64%; width: 30%; height: 44%; }
+  [data-layout='4'] .a3 { left: 6%; width: 30%; height: 30%; }
+  .label {
+    position: absolute;
+    top: 7%;
+    left: 6%;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: clamp(11px, 5.4cqi, 26px);
+    color: var(--paper);
+    letter-spacing: -0.01em;
+  }
+  .outlet {
+    position: absolute;
+    top: calc(7% + clamp(16px, 7cqi, 36px));
+    left: 6%;
+    font-size: clamp(10px, 3.4cqi, 15px);
+    color: var(--muted-on-ink);
+  }
+  .tile[data-cat='b2b'] .a1 { background: var(--paper); }
+  .tile[data-cat='b2b'] .a1 { height: 40%; }
+  .tile[data-cat='b2b'] .a3 { height: 70%; }
+  .tile[data-cat='brands'] { background: var(--paper-raised); outline: 1px solid var(--rule); outline-offset: -1px; }
+  .tile[data-cat='brands'] .label { color: var(--ink); }
+  .tile[data-cat='brands'] .outlet { color: var(--muted); }
+  .tile[data-cat='brands'] .a2 { border-color: var(--ink); }
+  .tile[data-cat='brands'] .a3 { background: var(--ink); opacity: 1; }
+  .tile[data-cat='grow'] { background: var(--accent); }
+  .tile[data-cat='grow'] .label { color: var(--ink); }
+  .tile[data-cat='grow'] .outlet { color: var(--body); }
+  .tile[data-cat='grow'] .a1 { background: var(--ink); }
+  .tile[data-cat='grow'] .a2 { border-color: var(--ink); }
+  .tile[data-cat='grow'] .a3 { background: var(--paper); }
+</style>
